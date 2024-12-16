@@ -1,12 +1,11 @@
 const express = require("express");
-const colors = require("colors");
 const cors = require("cors");
 const serverless = require("serverless-http");
-const AWS = require("aws-sdk");
 const bodyParser = require("body-parser");
-const { v4: uuidv4 } = require("uuid");
 
 require("dotenv").config();
+
+const transaction = require("./transaction");
 
 const app = express();
 
@@ -16,6 +15,12 @@ app.disable("x-powered-by");
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(cors());
+
+app.post("/sign_kyc", async (req, res) => {
+  const account = req.body.account;
+  const result = await transaction.setKycStatus(account);
+  res.send({ result: result });
+});
 
 app.get("/", async (req, res) => {
   res.send("Hello world");
