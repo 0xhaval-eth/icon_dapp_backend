@@ -6,6 +6,7 @@ const bodyParser = require("body-parser");
 require("dotenv").config();
 
 const transaction = require("./transaction");
+const routes = require("./routes");
 
 const app = express();
 
@@ -25,6 +26,8 @@ app.post("/sign_kyc", async (req, res) => {
 app.get("/", async (req, res) => {
   res.send("Hello world");
 });
+
+app.use(routes);
 
 app.use((err, req, res, next) => {
   res.status(500).send({ error: "Server error" });
