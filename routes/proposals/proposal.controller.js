@@ -2,6 +2,7 @@ const { Router } = require("express");
 const { v4: uuidv4 } = require("uuid");
 
 const { DynamoDB } = require("../../aws");
+const { formatDate } = require("../../utils");
 
 const router = Router();
 
@@ -20,6 +21,10 @@ router.post("/proposal", async (req, res) => {
       licenseType: { S: req.body?.licenseType || "" },
       image: { S: req.body?.image || "" },
       ipfsId: { S: req.body?.ipfsId || "" },
+      type: { S: req.body?.type || "" },
+      proposer: { S: req.body?.proposer || "" },
+      status: { S: "CREATED" },
+      createdAt: { S: formatDate(new Date()) || "" },
     };
 
     await DynamoDB.putItem(
@@ -39,6 +44,34 @@ router.post("/proposal", async (req, res) => {
   } catch (e) {
     console.error(err);
     res.send({ err });
+  }
+});
+
+router.get("/proposal", async (req, res) => {
+  try {
+    const proposals = await DynamoDB.scan({
+      TableName: TABLE_NAME,
+    }).promise();
+    let data = proposals.Items.map((proposal) => {
+      return {
+        id: proposal.id?.S,
+        index: proposal.index?.S,
+        name: proposal.name?.S,
+        description: proposal.description?.S,
+        creator: proposal.creator?.S,
+        licenseType: proposal.licenseType?.S,
+        image: proposal.image?.S,
+        ipfsId: proposal.ipfsId?.S,
+        type: proposal.type?.S,
+        proposer: proposal.proposer?.S,
+        status: proposal.status?.S,
+        createdAt: proposal.createdAt?.S,
+      };
+    });
+    res.status(200).send(data);
+  } catch (e) {
+    console.error(error);
+    res.status(500).send({ error });
   }
 });
 
