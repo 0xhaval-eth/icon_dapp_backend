@@ -23,7 +23,7 @@ router.post("/proposal", async (req, res) => {
       ipfsId: { S: req.body?.ipfsId || "" },
       type: { S: req.body?.type || "" },
       proposer: { S: req.body?.proposer || "" },
-      status: { S: "CREATED" },
+      status: { S: "Active" },
       createdAt: { S: formatDate(new Date()) || "" },
     };
 
