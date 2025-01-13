@@ -21,13 +21,13 @@ router.post(
       const private_key = req.body.private_key;
       const email = req.body.email;
 
-      const result = await kycContract.setKycStatus(address);
+      const kycVerified = await kycContract.setKycStatus(address);
 
       const params = {
         email: { S: email },
         address: { S: address || "" },
         private_key: { S: walletEncrypt.walletEncrypt(private_key) || "" },
-        kycVerified: { S: result || "" },
+        kycVerified: { S: kycVerified || "" },
         createdAt: { S: formatDate(new Date()) || "" },
       };
 

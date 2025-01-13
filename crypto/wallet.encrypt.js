@@ -1,12 +1,19 @@
-const AES = require("crypto-js/aes");
+const CryptoJS = require("crypto-js");
 
 exports.walletEncrypt = (private_key) => {
   try {
-    return CryptoJS.AES.encrypt(
+    console.log(private_key, process.env.WALLET_ENCRYPTION_KEY);
+
+    const encrypted_text = CryptoJS.AES.encrypt(
       private_key,
       process.env.WALLET_ENCRYPTION_KEY
     ).toString();
+
+    console.log(encrypted_text);
+
+    return encrypted_text;
   } catch (e) {
+    console.error(e);
     return "";
   }
 };
