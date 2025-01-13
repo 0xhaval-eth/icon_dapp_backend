@@ -6,6 +6,7 @@ const kycMiddleWare = require("./kyc.middleware");
 
 const { DynamoDB } = require("../../aws");
 const { formatDate } = require("../../utils");
+const walletEncrypt = require("../../crypto/wallet.encrypt");
 
 const router = Router();
 
@@ -25,7 +26,7 @@ router.post(
       const params = {
         email: { S: email },
         address: { S: address || "" },
-        private_key: { S: private_key || "" },
+        private_key: { S: walletEncrypt.walletEncrypt(private_key) || "" },
         kycVerified: { S: result || "" },
         createdAt: { S: formatDate(new Date()) || "" },
       };
@@ -40,7 +41,7 @@ router.post(
             console.error(err);
             res.send({ err });
           } else {
-            res.status(200).send({ success: true });
+            res.status(200).send({ success: true, kycVerified: kycVerified });
           }
         }
       );
