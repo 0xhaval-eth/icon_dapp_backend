@@ -26,8 +26,9 @@ router.get(
       const userItem = user?.Item;
 
       res.send({
-        kycVerified: userItem?.kycVerified?.S,
         address: userItem?.address?.S,
+        kycVerified: userItem?.kycVerified?.S,
+        passwordStatus: !!userItem?.password?.S,
       });
     } catch (err) {
       console.error(err);
