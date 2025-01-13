@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const serverless = require("serverless-http");
 const bodyParser = require("body-parser");
+const { ValidationError } = require("express-validation");
 
 require("dotenv").config();
 
@@ -23,6 +24,10 @@ app.get("/", async (req, res) => {
 app.use(routes);
 
 app.use((err, req, res, next) => {
+  if (err instanceof ValidationError) {
+    return res.status(err.statusCode).json(err);
+  }
+
   res.status(500).send({ error: err });
   console.log(err);
 });
