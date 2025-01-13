@@ -5,6 +5,7 @@ const userMiddleware = require("./user.middleware");
 
 const { DynamoDB } = require("../../aws");
 const { formatDate } = require("../../utils");
+const emailModule = require("../../email");
 
 const router = Router();
 
@@ -64,6 +65,12 @@ router.post(
         });
       }
 
+      const emailSent = await emailModule.send({
+        email,
+        title: "ICON DAPP Reset Password",
+        content: `Your confirmation code is ${pin_code}`,
+      });
+
       const param = {
         TableName: TABLE_NAME,
         Key: {
@@ -87,7 +94,7 @@ router.post(
           console.log(err);
           res.send({ err });
         } else {
-          res.send({ result: "success" });
+          res.send({ result: "success", emailSent });
         }
       });
     } catch (err) {
