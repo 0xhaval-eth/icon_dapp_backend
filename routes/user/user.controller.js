@@ -1,3 +1,4 @@
+const CryptoJS = require("crypto-js");
 const { Router } = require("express");
 const { validate } = require("express-validation");
 
@@ -61,7 +62,7 @@ router.post(
 
       if (!address) {
         res.send({
-          status: "email_error",
+          result: "email_error",
         });
       }
 
@@ -95,6 +96,63 @@ router.post(
           res.send({ err });
         } else {
           res.send({ result: "success", emailSent });
+        }
+      });
+    } catch (err) {
+      console.error(err);
+      res.send({ err });
+    }
+  }
+);
+
+router.post(
+  "/user/password",
+  validate(userMiddleware.setPasswordMiddleware),
+  async (req, res) => {
+    try {
+      const email = req.body.email;
+      const password = req.body.password;
+      const verifyCode = req.body.verifyCode;
+
+      const user = await DynamoDB.getItem({
+        TableName: TABLE_NAME,
+        Key: {
+          email: { S: email },
+        },
+      }).promise();
+
+      const userItem = user?.Item;
+      const pin_code = userItem?.pin_code?.S;
+
+      if (pin_code !== verifyCode) {
+        return res.send({
+          result: "verify_code_error",
+        });
+      }
+
+      const param = {
+        TableName: TABLE_NAME,
+        Key: {
+          email: { S: email },
+        },
+        UpdateExpression: "set password = :password, pin_code = :pin_code",
+        ExpressionAttributeValues: {
+          ":pin_code": {
+            S: "",
+          },
+          ":password": {
+            S: CryptoJS.SHA256(password).toString(),
+          },
+        },
+        ReturnValues: "ALL_NEW",
+      };
+
+      DynamoDB.updateItem(param, async (err) => {
+        if (err) {
+          console.log(err);
+          res.send({ err });
+        } else {
+          res.send({ result: "success" });
         }
       });
     } catch (err) {

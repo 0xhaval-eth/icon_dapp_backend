@@ -11,3 +11,11 @@ exports.emailBodyMiddleware = {
     email: Joi.string().email().required(),
   }),
 };
+
+exports.setPasswordMiddleware = {
+  body: Joi.object({
+    email: Joi.string().email().required(),
+    verifyCode: Joi.string().min(4).max(4).required(),
+    password: Joi.string().min(4).max(20).required(),
+  }),
+};
