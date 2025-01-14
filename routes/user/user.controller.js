@@ -3,6 +3,7 @@ const { Router } = require("express");
 const { validate } = require("express-validation");
 
 const userMiddleware = require("./user.middleware");
+const { generateAccessToken } = require("../../jwt/index");
 
 const { DynamoDB } = require("../../aws");
 const { formatDate } = require("../../utils");
@@ -154,6 +155,43 @@ router.post(
         } else {
           res.send({ result: "success" });
         }
+      });
+    } catch (err) {
+      console.error(err);
+      res.send({ err });
+    }
+  }
+);
+
+router.post(
+  "/user/login",
+  validate(userMiddleware.loginMiddleware),
+  async (req, res) => {
+    try {
+      const email = req.body.email;
+      const password = req.body.password;
+
+      const user = await DynamoDB.getItem({
+        TableName: TABLE_NAME,
+        Key: {
+          email: { S: email },
+        },
+      }).promise();
+
+      const userItem = user?.Item;
+      const password_db = userItem?.password?.S;
+      const account = userItem?.address?.S;
+
+      if (password_db !== CryptoJS.SHA256(password).toString()) {
+        return res.send({
+          result: "password_error",
+        });
+      }
+
+      return res.send({
+        result: "success",
+        jwt: generateAccessToken(email),
+        account: account,
       });
     } catch (err) {
       console.error(err);

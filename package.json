@@ -27,6 +27,7 @@
     "fs": "^0.0.1-security",
     "googleapis": "^140.0.1",
     "ics": "^3.7.6",
+    "jsonwebtoken": "^9.0.2",
     "moment-timezone": "^0.5.44",
     "nodemon": "^3.0.3",
     "serverless-http": "^3.2.0",
