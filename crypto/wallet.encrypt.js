@@ -24,7 +24,7 @@ exports.walletDecrypt = (cipher_text) => {
       cipher_text,
       process.env.WALLET_ENCRYPTION_KEY
     );
-    const originalText = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+    const originalText = bytes.toString(CryptoJS.enc.Utf8);
 
     return originalText;
   } catch (e) {

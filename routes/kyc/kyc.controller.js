@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { validate } = require("express-validation");
 
-const kycContract = require("../../transaction/kyc");
+const kycContract = require("../../transaction/owner/kyc");
 const kycMiddleWare = require("./kyc.middleware");
 
 const { DynamoDB } = require("../../aws");

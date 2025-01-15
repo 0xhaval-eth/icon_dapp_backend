@@ -1,6 +1,6 @@
 const Ethers = require("ethers");
 const { Contract, ethers, Wallet } = Ethers;
-const config = require("../config");
+const config = require("../../config");
 const { KYC_CONTRACT_ADDRESS, RPC_ENDPOINT, ACCOUNT_KEY } = config;
 const KycContractAbi = require("./KycABI.json");
 

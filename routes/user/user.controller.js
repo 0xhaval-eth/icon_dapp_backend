@@ -181,6 +181,7 @@ router.post(
       const userItem = user?.Item;
       const password_db = userItem?.password?.S;
       const account = userItem?.address?.S;
+      const private_key = userItem?.private_key?.S;
 
       if (password_db !== CryptoJS.SHA256(password).toString()) {
         return res.send({
@@ -190,7 +191,7 @@ router.post(
 
       return res.send({
         result: "success",
-        jwt: generateAccessToken(email),
+        jwt: generateAccessToken({ email, private_key }),
         account: account,
       });
     } catch (err) {

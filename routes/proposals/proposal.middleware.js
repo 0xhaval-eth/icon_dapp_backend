@@ -1,0 +1,16 @@
+const { Joi } = require("express-validation");
+
+exports.proposalMiddleware = {
+  body: Joi.object({
+    index: Joi.string().min(1).max(255).required(),
+    name: Joi.string().min(1).max(255).required(),
+    description: Joi.string().min(1).max(1000).required(),
+    creator: Joi.string().min(1).max(255).required(),
+    licenseType: Joi.string().min(1).max(255).required(),
+    image: Joi.string().min(1).max(255).required(),
+    ipfsId: Joi.string().min(1).max(255).required(),
+    type: Joi.string().min(1).max(255).required(),
+    proposer: Joi.string().min(1).max(255).required(),
+    proposalFee: Joi.string().min(1).max(255).required(),
+  }),
+};
