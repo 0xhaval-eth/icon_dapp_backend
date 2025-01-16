@@ -22,3 +22,9 @@ exports.voteMiddleware = {
     voteResult: Joi.boolean(),
   }),
 };
+
+exports.voteListMiddleware = {
+  query: Joi.object({
+    proposalIndex: Joi.string().min(1).max(255).required(),
+  }),
+};

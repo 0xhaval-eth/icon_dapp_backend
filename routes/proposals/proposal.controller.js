@@ -5,7 +5,11 @@ const { validate } = require("express-validation");
 const { DynamoDB } = require("../../aws");
 const { formatDate } = require("../../utils");
 const { authenticateToken } = require("../../jwt/jwt.middleware");
-const { proposalMiddleware, voteMiddleware } = require("./proposal.middleware");
+const {
+  proposalMiddleware,
+  voteMiddleware,
+  voteListMiddleware,
+} = require("./proposal.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const IconDaoContract = require("../../transaction/dao-contract");
 const { EMPTY_TOKEN_ID, ZERO_ADDRESS } = require("../../config");
@@ -109,6 +113,40 @@ router.get("/proposal", async (req, res) => {
   }
 });
 
+router.get(
+  "/proposal/vote",
+  [validate(voteListMiddleware)],
+  async (req, res) => {
+    try {
+      const proposalIndex = req.query.proposalIndex;
+
+      const param = {
+        FilterExpression: "proposalIndex = :proposalIndex",
+        ExpressionAttributeValues: {
+          ":proposalIndex": { S: proposalIndex },
+        },
+        TableName: VOTING_TABLE_NAME,
+      };
+
+      const votingList = await DynamoDB.scan(param).promise();
+
+      const data = votingList.Items.map((proposal) => {
+        return {
+          id: proposal.id?.S,
+          account: proposal.account?.S,
+          proposalIndex: proposal.proposalIndex?.S,
+          voteResult: proposal.voteResult?.S,
+          createdAt: proposal.createdAt?.S,
+        };
+      });
+      res.status(200).send(data);
+    } catch (e) {
+      console.error(error);
+      res.status(500).send({ error });
+    }
+  }
+);
+
 router.post(
   "/proposal/vote",
   [authenticateToken, validate(voteMiddleware)],
@@ -135,6 +173,7 @@ router.post(
         account: { S: account || "" },
         proposalIndex: { S: proposalIndex || "" },
         voteResult: { S: voteResult + "" },
+        createdAt: { S: formatDate(new Date()) || "" },
       };
 
       await DynamoDB.putItem(
