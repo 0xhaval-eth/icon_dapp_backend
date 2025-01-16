@@ -8,6 +8,7 @@ const { authenticateToken } = require("../../jwt/jwt.middleware");
 const {
   proposalMiddleware,
   voteMiddleware,
+  executeMiddleware,
   voteListMiddleware,
 } = require("./proposal.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
@@ -190,6 +191,51 @@ router.post(
           }
         }
       );
+    } catch (e) {
+      console.error(e);
+      res.send({ e });
+    }
+  }
+);
+
+router.post(
+  "/proposal/execute",
+  [authenticateToken, validate(executeMiddleware)],
+  async (req, res) => {
+    try {
+      console.log(req.user);
+      const encrypted_private_key = req.user.private_key;
+      const private_key = walletDecrypt(encrypted_private_key);
+
+      const id = req.body?.id;
+      const account = req.body?.account;
+      const proposalIndex = req.body?.proposalIndex;
+
+      const daoContract = new IconDaoContract(private_key);
+      const txRes = await daoContract.execute(proposalIndex);
+
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
+
+      await DynamoDB.updateItem({
+        TableName: TABLE_NAME,
+        Key: {
+          id: { S: id },
+        },
+        UpdateExpression: "set status = :status, executer = :executer",
+        ExpressionAttributeValues: {
+          ":status": {
+            S: "Executed",
+          },
+          ":executer": {
+            S: account,
+          },
+        },
+        ReturnValues: "ALL_NEW",
+      }).promise();
+
+      return res.status(200).send({ success: true });
     } catch (e) {
       console.error(e);
       res.send({ e });
