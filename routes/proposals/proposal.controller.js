@@ -61,7 +61,7 @@ router.post(
         type: { S: req.body?.type || "" },
         proposer: { S: req.body?.proposer || "" },
         proposalFee: { S: req.body?.proposalFee || "" },
-        status: { S: "Active" },
+        proposal_status: { S: "Active" },
         createdAt: { S: formatDate(new Date()) || "" },
       };
 
@@ -103,7 +103,7 @@ router.get("/proposal", async (req, res) => {
         ipfsId: proposal.ipfsId?.S,
         type: proposal.type?.S,
         proposer: proposal.proposer?.S,
-        status: proposal.status?.S,
+        status: proposal.proposal_status?.S,
         createdAt: proposal.createdAt?.S,
       };
     });
@@ -223,9 +223,9 @@ router.post(
         Key: {
           id: { S: id },
         },
-        UpdateExpression: "set status = :status, executer = :executer",
+        UpdateExpression: "set proposal_status = :proposal_status, executer = :executer",
         ExpressionAttributeValues: {
-          ":status": {
+          ":proposal_status": {
             S: "Executed",
           },
           ":executer": {
