@@ -52,6 +52,32 @@ class IconDaoContract {
       return { success: false, error: e };
     }
   }
+
+  async vote(proposalIndex, voteResult) {
+    try {
+      // create transaction
+      const unsignedTrx =
+        await this.daoContractInstance.populateTransaction.vote(
+          proposalIndex,
+          voteResult
+        );
+      console.log("Transaction created");
+
+      // send transaction via signer so it's automatically signed
+      const txResponse = await this.signer.sendTransaction(unsignedTrx);
+
+      console.log(`Transaction signed and sent: ${txResponse.hash}`);
+      // wait for block
+      await txResponse.wait(1);
+      console.log(
+        `Transaction has been mined at blocknumber: ${txResponse.blockNumber}, transaction hash: ${txResponse.hash}`
+      );
+      return { success: true };
+    } catch (e) {
+      console.error("transaction error: ", e);
+      return { success: false, error: e };
+    }
+  }
 }
 
 module.exports = IconDaoContract;

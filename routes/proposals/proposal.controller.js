@@ -5,7 +5,7 @@ const { validate } = require("express-validation");
 const { DynamoDB } = require("../../aws");
 const { formatDate } = require("../../utils");
 const { authenticateToken } = require("../../jwt/jwt.middleware");
-const { proposalMiddleware } = require("./proposal.middleware");
+const { proposalMiddleware, voteMiddleware } = require("./proposal.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const IconDaoContract = require("../../transaction/dao-contract");
 const { EMPTY_TOKEN_ID, ZERO_ADDRESS } = require("../../config");
@@ -13,6 +13,7 @@ const { EMPTY_TOKEN_ID, ZERO_ADDRESS } = require("../../config");
 const router = Router();
 
 const TABLE_NAME = "icon-dapp-proposals";
+const VOTING_TABLE_NAME = "icon-dapp-voting";
 
 router.post(
   "/proposal",
@@ -20,7 +21,7 @@ router.post(
   async (req, res) => {
     try {
       const id = uuidv4();
-      console.log(req.user)
+      console.log(req.user);
       const encrypted_private_key = req.user.private_key;
       const private_key = walletDecrypt(encrypted_private_key);
 
@@ -107,5 +108,54 @@ router.get("/proposal", async (req, res) => {
     res.status(500).send({ error });
   }
 });
+
+router.post(
+  "/proposal/vote",
+  [authenticateToken, validate(voteMiddleware)],
+  async (req, res) => {
+    try {
+      const id = uuidv4();
+      console.log(req.user);
+      const encrypted_private_key = req.user.private_key;
+      const private_key = walletDecrypt(encrypted_private_key);
+
+      const account = req.body?.account;
+      const proposalIndex = req.body?.proposalIndex;
+      const voteResult = req.body?.voteResult;
+
+      const daoContract = new IconDaoContract(private_key);
+      const txRes = await daoContract.vote(proposalIndex, voteResult);
+
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
+
+      const params = {
+        id: { S: id },
+        account: { S: account || "" },
+        proposalIndex: { S: proposalIndex || "" },
+        voteResult: { S: voteResult + "" },
+      };
+
+      await DynamoDB.putItem(
+        {
+          TableName: VOTING_TABLE_NAME,
+          Item: params,
+        },
+        async (err) => {
+          if (err) {
+            console.error(err);
+            res.send({ err });
+          } else {
+            res.status(200).send({ success: true });
+          }
+        }
+      );
+    } catch (e) {
+      console.error(e);
+      res.send({ e });
+    }
+  }
+);
 
 module.exports = router;
