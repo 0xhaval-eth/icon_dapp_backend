@@ -20,7 +20,7 @@ router.post(
       const address = req.body.address;
       const private_key = req.body.private_key;
       const email = req.body.email;
-      return res.status(200).send({ success: "hi" });
+
       const kycVerified = await kycContract.setKycStatus(address);
 
       const params = {

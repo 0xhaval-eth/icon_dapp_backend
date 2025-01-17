@@ -5,15 +5,15 @@ const { KYC_CONTRACT_ADDRESS, RPC_ENDPOINT, ACCOUNT_KEY } = config;
 const KycContractAbi = require("./KycABI.json");
 
 exports.setKycStatus = async (account) => {
-  const provider = new ethers.providers.JsonRpcProvider(RPC_ENDPOINT);
-  const signer = new Wallet(ACCOUNT_KEY, provider);
-
-  const kycContractInstance = new Contract(
-    KYC_CONTRACT_ADDRESS,
-    KycContractAbi,
-    signer
-  );
   try {
+    const provider = new ethers.providers.JsonRpcProvider(RPC_ENDPOINT);
+    const signer = new Wallet(ACCOUNT_KEY, provider);
+
+    const kycContractInstance = new Contract(
+      KYC_CONTRACT_ADDRESS,
+      KycContractAbi,
+      signer
+    );
     // create transaction
     const unsignedTrx = await kycContractInstance.populateTransaction.enableKyc(
       account
@@ -31,7 +31,7 @@ exports.setKycStatus = async (account) => {
     );
     return true;
   } catch (e) {
-    console.log(e)
+    console.log(e);
     return false;
   }
 };
