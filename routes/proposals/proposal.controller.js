@@ -13,7 +13,7 @@ const {
 } = require("./proposal.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const IconDaoContract = require("../../transaction/dao-contract");
-const { EMPTY_TOKEN_ID, ZERO_ADDRESS } = require("../../config");
+const { ZERO_ADDRESS } = require("../../config");
 
 const router = Router();
 
@@ -34,13 +34,15 @@ router.post(
       const proposer = req.body?.proposer;
       const ipfsId = req.body?.ipfsId;
       const proposalFee = req.body?.proposalFee;
+      const tokenId = req.body?.tokenId;
+      const fromAddress = req.body?.fromAddress;
 
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.createProposal(
         type,
-        EMPTY_TOKEN_ID,
+        tokenId,
         proposer,
-        ZERO_ADDRESS,
+        fromAddress,
         ipfsId,
         proposalFee
       );
@@ -223,7 +225,8 @@ router.post(
         Key: {
           id: { S: id },
         },
-        UpdateExpression: "set proposal_status = :proposal_status, executer = :executer",
+        UpdateExpression:
+          "set proposal_status = :proposal_status, executer = :executer",
         ExpressionAttributeValues: {
           ":proposal_status": {
             S: "Executed",

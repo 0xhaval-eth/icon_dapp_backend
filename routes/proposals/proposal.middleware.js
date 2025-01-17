@@ -12,6 +12,8 @@ exports.proposalMiddleware = {
     type: Joi.string().min(1).max(255).required(),
     proposer: Joi.string().min(1).max(255).required(),
     proposalFee: Joi.string().min(1).max(255).required(),
+    tokenId: Joi.string().min(1).max(255).required(),
+    fromAddress: Joi.string().min(1).max(255).required(),
   }),
 };
 

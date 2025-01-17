@@ -33,7 +33,7 @@ class IconDaoContract {
           targetAddress,
           fromAddress,
           tokenURI,
-          { value: proposalFee }
+          { value: Ethers.utils.parseUnits(proposalFee, "ether") }
         );
       console.log("Transaction created");
 
