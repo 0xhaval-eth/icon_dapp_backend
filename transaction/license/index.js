@@ -57,7 +57,14 @@ class LicenseContract {
     }
   }
 
-  async update(licenseId, licenseType, statDate, endDate, usageRight) {
+  async update(
+    licenseId,
+    licenseType,
+    statDate,
+    endDate,
+    usageRight,
+    grantFee
+  ) {
     try {
       // create transaction
       const unsignedTrx =
@@ -66,7 +73,10 @@ class LicenseContract {
           licenseType,
           statDate,
           endDate,
-          usageRight
+          usageRight,
+          {
+            value: Ethers.utils.parseUnits(grantFee, "ether"),
+          }
         );
       console.log("Transaction created");
 

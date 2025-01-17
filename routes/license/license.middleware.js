@@ -16,9 +16,10 @@ exports.updateMiddleware = {
   body: Joi.object({
     licenseId: Joi.string().min(1).max(255).required(),
     licenseType: Joi.string().min(1).max(255).required(),
-    statDate: Joi.string().min(1).max(255).required(),
-    endDate: Joi.string().min(1).max(255).required(),
+    statDate: Joi.number(),
+    endDate: Joi.number(),
     usageRight: Joi.string().min(1).max(255).required(),
+    grantFee: Joi.string().min(1).max(255).required(),
   }),
 };
 
