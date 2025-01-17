@@ -1,0 +1,150 @@
+const { Router } = require("express");
+const { validate } = require("express-validation");
+
+const { authenticateToken } = require("../../jwt/jwt.middleware");
+const {
+  grantMiddleware,
+  updateMiddleware,
+  revokeMiddleware,
+} = require("./license.middleware");
+const { walletDecrypt } = require("../../crypto/wallet.encrypt");
+const LicenseContract = require("../../transaction/license");
+
+const router = Router();
+
+router.post(
+  "/license/grant",
+  [authenticateToken, validate(grantMiddleware)],
+  async (req, res) => {
+    try {
+      const encrypted_private_key = req.user.private_key;
+      const private_key = walletDecrypt(encrypted_private_key);
+
+      const iconTokenId = req.body?.iconTokenId;
+      const licenseType = req.body?.licenseType;
+      const statDate = req.body?.statDate;
+      const endDate = req.body?.endDate;
+      const owner = req.body?.owner;
+      const usageRight = req.body?.usageRight;
+      const grantFee = req.body?.grantFee;
+
+      const licenseContract = new LicenseContract(private_key);
+
+      const txRes = await licenseContract.grant(
+        iconTokenId,
+        licenseType,
+        statDate,
+        endDate,
+        owner,
+        usageRight,
+        grantFee
+      );
+
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
+      return res.status(200).send({ success: true });
+    } catch (e) {
+      console.error(e);
+      res.send({ e });
+    }
+  }
+);
+
+router.post(
+  "/license/update",
+  [authenticateToken, validate(updateMiddleware)],
+  async (req, res) => {
+    try {
+      const encrypted_private_key = req.user.private_key;
+      const private_key = walletDecrypt(encrypted_private_key);
+
+      const licenseId = req.body?.licenseId;
+      const licenseType = req.body?.licenseType;
+      const statDate = req.body?.statDate;
+      const endDate = req.body?.endDate;
+      const usageRight = req.body?.usageRight;
+
+      const licenseContract = new LicenseContract(private_key);
+
+      const txRes = await licenseContract.update(
+        licenseId,
+        licenseType,
+        statDate,
+        endDate,
+        usageRight
+      );
+
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
+      return res.status(200).send({ success: true });
+    } catch (e) {
+      console.error(e);
+      res.send({ e });
+    }
+  }
+);
+
+router.post(
+  "/license/update",
+  [authenticateToken, validate(updateMiddleware)],
+  async (req, res) => {
+    try {
+      const encrypted_private_key = req.user.private_key;
+      const private_key = walletDecrypt(encrypted_private_key);
+
+      const licenseId = req.body?.licenseId;
+      const licenseType = req.body?.licenseType;
+      const statDate = req.body?.statDate;
+      const endDate = req.body?.endDate;
+      const usageRight = req.body?.usageRight;
+
+      const licenseContract = new LicenseContract(private_key);
+
+      const txRes = await licenseContract.update(
+        licenseId,
+        licenseType,
+        statDate,
+        endDate,
+        usageRight
+      );
+
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
+      return res.status(200).send({ success: true });
+    } catch (e) {
+      console.error(e);
+      res.send({ e });
+    }
+  }
+);
+
+router.post(
+  "/license/revoke",
+  [authenticateToken, validate(revokeMiddleware)],
+  async (req, res) => {
+    try {
+      const encrypted_private_key = req.user.private_key;
+      const private_key = walletDecrypt(encrypted_private_key);
+
+      const licenseId = req.body?.licenseId;
+      const status = req.body?.status;
+
+      const licenseContract = new LicenseContract(private_key);
+
+      const txRes = await licenseContract.revoke(licenseId, status);
+
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
+      return res.status(200).send({ success: true });
+    } catch (e) {
+      console.error(e);
+      res.send({ e });
+    }
+  }
+);
+
+module.exports = router;

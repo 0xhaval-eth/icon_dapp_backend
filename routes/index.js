@@ -5,6 +5,7 @@ const stakeController = require("./stake/stake.controller");
 const proposalController = require("./proposals/proposal.controller");
 const kycController = require("./kyc/kyc.controller");
 const userController = require("./user/user.controller");
+const licenseController = require("./license/license.controller");
 
 module.exports = Router().use([
   kycController,
@@ -12,4 +13,5 @@ module.exports = Router().use([
   proposalController,
   erc20IconRightController,
   stakeController,
+  licenseController,
 ]);
