@@ -54,6 +54,7 @@ router.post(
       const params = {
         id: { S: id },
         index: { S: req.body?.index || "" },
+        tokenId: { S: req.body?.tokenId || "" },
         name: { S: req.body?.name || "" },
         description: { S: req.body?.description || "" },
         creator: { S: req.body?.creator || "" },
@@ -97,6 +98,7 @@ router.get("/proposal", async (req, res) => {
       return {
         id: proposal.id?.S,
         index: proposal.index?.S,
+        tokenId: proposal.tokenId?.S,
         name: proposal.name?.S,
         description: proposal.description?.S,
         creator: proposal.creator?.S,
