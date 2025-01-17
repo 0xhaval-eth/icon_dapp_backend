@@ -13,7 +13,7 @@ const router = Router();
 const TABLE_NAME = "icon-dapp-users";
 
 router.post(
-  "/kyc",
+  "/sign_kyc",
   validate(kycMiddleWare.kycValidation, {}, {}),
   async (req, res) => {
     try {
