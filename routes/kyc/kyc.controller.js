@@ -27,7 +27,7 @@ router.post(
         email: { S: email },
         address: { S: address || "" },
         private_key: { S: walletEncrypt.walletEncrypt(private_key) || "" },
-        kycVerified: { S: kycVerified || "" },
+        kycVerified: { S: kycVerified + "" || "" },
         createdAt: { S: formatDate(new Date()) || "" },
       };
 
