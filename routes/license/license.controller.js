@@ -88,40 +88,6 @@ router.post(
   }
 );
 
-router.post(
-  "/license/update",
-  [authenticateToken, validate(updateMiddleware)],
-  async (req, res) => {
-    try {
-      const encrypted_private_key = req.user.private_key;
-      const private_key = walletDecrypt(encrypted_private_key);
-
-      const licenseId = req.body?.licenseId;
-      const licenseType = req.body?.licenseType;
-      const statDate = req.body?.statDate;
-      const endDate = req.body?.endDate;
-      const usageRight = req.body?.usageRight;
-
-      const licenseContract = new LicenseContract(private_key);
-
-      const txRes = await licenseContract.update(
-        licenseId,
-        licenseType,
-        statDate,
-        endDate,
-        usageRight
-      );
-
-      if (!txRes.success) {
-        return res.status(200).send({ success: false, error: txRes.error });
-      }
-      return res.status(200).send({ success: true });
-    } catch (e) {
-      console.error(e);
-      res.send({ e });
-    }
-  }
-);
 
 router.post(
   "/license/revoke",
