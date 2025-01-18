@@ -20,7 +20,7 @@ router.post(
   async (req, res) => {
     try {
       const id = uuidv4();
-      console.log(req.user);
+
       const encrypted_private_key = req.user.private_key;
       const private_key = walletDecrypt(encrypted_private_key);
 

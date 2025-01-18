@@ -13,7 +13,7 @@ const {
 } = require("./proposal.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const IconDaoContract = require("../../transaction/dao-contract");
-const { ZERO_ADDRESS } = require("../../config");
+const { sendNotificationByAddress } = require("../../notifications");
 
 const router = Router();
 
@@ -26,7 +26,6 @@ router.post(
   async (req, res) => {
     try {
       const id = uuidv4();
-      console.log(req.user);
       const encrypted_private_key = req.user.private_key;
       const private_key = walletDecrypt(encrypted_private_key);
 
@@ -158,7 +157,7 @@ router.post(
   async (req, res) => {
     try {
       const id = uuidv4();
-      console.log(req.user);
+
       const encrypted_private_key = req.user.private_key;
       const private_key = walletDecrypt(encrypted_private_key);
 
@@ -166,6 +165,8 @@ router.post(
       const proposalIndex = req.body?.proposalIndex;
       const voteResult = req.body?.voteResult;
       const stakedAmount = req.body?.stakedAmount;
+      const proposalOwner = req.body?.proposalOwner;
+      const proposalName = req.body?.proposalName;
 
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.vote(proposalIndex, voteResult);
@@ -182,6 +183,12 @@ router.post(
         stakedAmount: { S: stakedAmount },
         createdAt: { S: formatDate(new Date()) || "" },
       };
+
+      await sendNotificationByAddress({
+        address: proposalOwner,
+        title: `${proposalName}`,
+        content: `Accepted your proposal by ${account}. Voting power: ${stakedAmount}`,
+      });
 
       await DynamoDB.putItem(
         {
@@ -209,7 +216,6 @@ router.post(
   [authenticateToken, validate(executeMiddleware)],
   async (req, res) => {
     try {
-      console.log(req.user);
       const encrypted_private_key = req.user.private_key;
       const private_key = walletDecrypt(encrypted_private_key);
 
