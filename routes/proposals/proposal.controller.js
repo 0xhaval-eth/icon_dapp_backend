@@ -165,6 +165,7 @@ router.post(
       const account = req.body?.account;
       const proposalIndex = req.body?.proposalIndex;
       const voteResult = req.body?.voteResult;
+      const stakedAmount = req.body?.stakedAmount;
 
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.vote(proposalIndex, voteResult);
@@ -178,6 +179,7 @@ router.post(
         account: { S: account || "" },
         proposalIndex: { S: proposalIndex || "" },
         voteResult: { S: voteResult + "" },
+        stakedAmount: { S: stakedAmount },
         createdAt: { S: formatDate(new Date()) || "" },
       };
 

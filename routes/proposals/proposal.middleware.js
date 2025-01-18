@@ -22,6 +22,7 @@ exports.voteMiddleware = {
     account: Joi.string().min(1).max(255).required(),
     proposalIndex: Joi.string().min(1).max(255).required(),
     voteResult: Joi.boolean(),
+    stakedAmount: Joi.string().min(1).max(255).required(),
   }),
 };
 
