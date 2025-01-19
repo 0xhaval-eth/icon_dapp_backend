@@ -187,7 +187,9 @@ router.post(
       await sendNotificationByAddress({
         address: proposalOwner,
         title: `${proposalName}`,
-        content: `Accepted your proposal by ${account}. Voting power: ${stakedAmount}`,
+        content: `${
+          voteResult ? "Accepted" : "Rejected"
+        } your proposal by ${account}. Voting power: ${stakedAmount}`,
       });
 
       await DynamoDB.putItem(
