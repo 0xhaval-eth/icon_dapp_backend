@@ -14,8 +14,6 @@
     "aws-sdk": "^2.1325.0",
     "axios": "^1.6.8",
     "body-parser": "^1.20.2",
-    "calendar-link": "^2.6.0",
-    "chance": "^1.1.12",
     "colors": "^1.4.0",
     "config": "^3.3.6",
     "cors": "^2.8.5",
@@ -25,13 +23,10 @@
     "express": "^4.17.1",
     "express-validation": "^4.1.1",
     "fs": "^0.0.1-security",
-    "googleapis": "^140.0.1",
-    "ics": "^3.7.6",
     "jsonwebtoken": "^9.0.2",
     "moment-timezone": "^0.5.44",
     "nodemon": "^3.0.3",
     "serverless-http": "^3.2.0",
-    "twilio": "^4.10.0",
     "uuid": "^10.0.0",
     "web3": "^4.9.0"
   }
