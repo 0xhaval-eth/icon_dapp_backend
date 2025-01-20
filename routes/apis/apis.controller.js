@@ -12,6 +12,7 @@ router.get("/apis/license/:licenseId", async (req, res) => {
   const license = await readLicenseContractInstance.getLicenseById(licenseId);
 
   res.send(json(license));
+  
 });
 
 module.exports = router;
