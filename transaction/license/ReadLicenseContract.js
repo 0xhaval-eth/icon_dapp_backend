@@ -17,13 +17,15 @@ class ReadLicenseContract {
   async getLicenseById(licenseId) {
     return await this.licenseContractInstance.methods
       .getLicenseById(licenseId)
-      .call();
+      .call()
+      .catch((e) => e);
   }
 
   async getLicenseIndicesByIconToken(iconId) {
     return await this.licenseContractInstance.methods
       .getLicenseIndicesByIconToken(iconId)
-      .call();
+      .call()
+      .catch((e) => e);
   }
 }
 

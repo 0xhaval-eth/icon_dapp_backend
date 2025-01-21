@@ -55,3 +55,18 @@ ICON DAPP Backend
     [
         "0"
     ]
+
+`GET /apis/ip-token/ownerOf/:iconId`
+
+    curl -i -H 'Accept: application/json' http://localhost:4000/apis/ip-token/ownerOf/0
+
+### Response
+
+    HTTP/1.1 200 OK
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+
+    {
+        "owner": "0xcD889634eb2495CAB8816eA853b6838f3921165d"
+    }

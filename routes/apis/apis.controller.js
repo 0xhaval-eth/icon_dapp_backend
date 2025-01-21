@@ -1,6 +1,7 @@
 const { Router } = require("express");
 const json = require("./json");
 const ReadLicenseContract = require("../../transaction/license/ReadLicenseContract");
+const ReadERC721IconTokenContract = require("../../transaction/ERC721IconTokenContract/ReadERC721IconTokenContract");
 
 const router = Router();
 
@@ -23,6 +24,16 @@ router.get("/apis/license/indices/:iconId", async (req, res) => {
     await readLicenseContractInstance.getLicenseIndicesByIconToken(iconId);
 
   res.send(json(licenseIndices));
+});
+
+router.get("/apis/ip-token/ownerOf/:iconId", async (req, res) => {
+  const iconId = req.params.iconId;
+
+  const readERC721IconTokenContractInstance = new ReadERC721IconTokenContract();
+
+  const owner = await readERC721IconTokenContractInstance.ownerOf(iconId);
+
+  res.send(json({ owner }));
 });
 
 module.exports = router;
