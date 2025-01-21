@@ -36,4 +36,14 @@ router.get("/apis/ip-token/ownerOf/:iconId", async (req, res) => {
   res.send(json({ owner }));
 });
 
+router.get("/apis/ip-token/tokenURI/:iconId", async (req, res) => {
+  const iconId = req.params.iconId;
+
+  const readERC721IconTokenContractInstance = new ReadERC721IconTokenContract();
+
+  const uri = await readERC721IconTokenContractInstance.tokenURI(iconId);
+
+  res.send(json({ uri }));
+});
+
 module.exports = router;

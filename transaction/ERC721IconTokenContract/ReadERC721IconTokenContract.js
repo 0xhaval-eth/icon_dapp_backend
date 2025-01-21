@@ -14,9 +14,16 @@ class ReadERC721IconTokenContract {
     );
   }
 
-  async ownerOf(licenseId) {
+  async ownerOf(iconId) {
     return await this.erc721IconTokenInstance.methods
-      .ownerOf(licenseId)
+      .ownerOf(iconId)
+      .call()
+      .catch((e) => e);
+  }
+
+  async tokenURI(iconId) {
+    return await this.erc721IconTokenInstance.methods
+      .tokenURI(iconId)
       .call()
       .catch((e) => e);
   }
