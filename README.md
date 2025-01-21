@@ -12,7 +12,7 @@ ICON DAPP Backend
 
 ### Request
 
-`GET /apis/license/licenseId`
+`GET /apis/license/:licenseId`
 
     curl -i -H 'Accept: application/json' http://localhost:4000/apis/license/0
 
@@ -40,3 +40,18 @@ ICON DAPP Backend
         "usageRight": "Test License for the first IP Token",
         "enabled": true
     }
+
+`GET /apis/license/indices/:iconId`
+
+    curl -i -H 'Accept: application/json' http://localhost:4000/apis/license/indices/0
+
+### Response
+
+    HTTP/1.1 200 OK
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+
+    [
+        "0"
+    ]

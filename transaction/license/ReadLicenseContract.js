@@ -19,6 +19,12 @@ class ReadLicenseContract {
       .getLicenseById(licenseId)
       .call();
   }
+
+  async getLicenseIndicesByIconToken(iconId) {
+    return await this.licenseContractInstance.methods
+      .getLicenseIndicesByIconToken(iconId)
+      .call();
+  }
 }
 
 module.exports = ReadLicenseContract;
