@@ -29,4 +29,5 @@ class ReadERC721IconTokenContract {
   }
 }
 
+
 module.exports = ReadERC721IconTokenContract;
