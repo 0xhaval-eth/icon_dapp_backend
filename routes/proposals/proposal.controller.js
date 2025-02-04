@@ -93,7 +93,12 @@ router.get("/proposal", async (req, res) => {
   try {
     const proposals = await DynamoDB.scan({
       TableName: TABLE_NAME,
-    }).promise();
+      FilterExpression: 'isDeleted <> :deletedValue',
+      ExpressionAttributeValues: {
+          ':deletedValue': { BOOL: true }, // Assuming isDeleted is a boolean
+      },
+  }).promise();
+  
     let data = proposals.Items.map((proposal) => {
       return {
         id: proposal.id?.S,
