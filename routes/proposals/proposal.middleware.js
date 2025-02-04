@@ -36,6 +36,14 @@ exports.executeMiddleware = {
   }),
 };
 
+exports.deleteMiddleware = {
+  body: Joi.object({
+    id: Joi.string().min(1).max(255).required(),
+    account: Joi.string().min(1).max(255).required(),
+    proposalIndex: Joi.string().min(1).max(255).required(),
+  }),
+};
+
 exports.voteListMiddleware = {
   query: Joi.object({
     proposalIndex: Joi.string().min(1).max(255).required(),
