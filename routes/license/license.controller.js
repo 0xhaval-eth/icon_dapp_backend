@@ -65,7 +65,7 @@ router.post(
       const endDate = req.body?.endDate;
       const usageRight = req.body?.usageRight;
       const grantFee = req.body?.grantFee;
-
+      const owner = req.body?.owner;
       const licenseContract = new LicenseContract(private_key);
 
       const txRes = await licenseContract.update(
@@ -73,8 +73,8 @@ router.post(
         licenseType,
         statDate,
         endDate,
+        owner,
         usageRight,
-        grantFee
       );
 
       if (!txRes.success) {

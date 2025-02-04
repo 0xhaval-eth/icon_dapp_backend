@@ -20,6 +20,7 @@ exports.updateMiddleware = {
     endDate: Joi.number(),
     usageRight: Joi.string().min(1).max(255).required(),
     grantFee: Joi.string().min(1).max(255).required(),
+    owner: Joi.string().min(1).max(255).required(),
   }),
 };
 

@@ -1,8 +1,16 @@
 [
   {
     "inputs": [
-      { "internalType": "address", "name": "_IconToken", "type": "address" },
-      { "internalType": "uint256", "name": "_grantFee", "type": "uint256" }
+      {
+        "internalType": "address",
+        "name": "_IconToken",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_grantFee",
+        "type": "uint256"
+      }
     ],
     "stateMutability": "nonpayable",
     "type": "constructor"
@@ -204,13 +212,23 @@
   {
     "inputs": [],
     "name": "IconToken",
-    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [
-      { "internalType": "uint256", "name": "licenseId", "type": "uint256" }
+      {
+        "internalType": "uint256",
+        "name": "licenseId",
+        "type": "uint256"
+      }
     ],
     "name": "getLicenseById",
     "outputs": [
@@ -221,12 +239,36 @@
             "name": "iconTokenId",
             "type": "uint256"
           },
-          { "internalType": "string", "name": "licenseType", "type": "string" },
-          { "internalType": "address", "name": "owner", "type": "address" },
-          { "internalType": "uint256", "name": "startDate", "type": "uint256" },
-          { "internalType": "uint256", "name": "endDate", "type": "uint256" },
-          { "internalType": "string", "name": "usageRight", "type": "string" },
-          { "internalType": "bool", "name": "enabled", "type": "bool" }
+          {
+            "internalType": "string",
+            "name": "licenseType",
+            "type": "string"
+          },
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "startDate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "endDate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "usageRight",
+            "type": "string"
+          },
+          {
+            "internalType": "bool",
+            "name": "enabled",
+            "type": "bool"
+          }
         ],
         "internalType": "struct TLicense.License",
         "name": "",
@@ -238,23 +280,55 @@
   },
   {
     "inputs": [
-      { "internalType": "uint256", "name": "iconTokenId", "type": "uint256" }
+      {
+        "internalType": "uint256",
+        "name": "iconTokenId",
+        "type": "uint256"
+      }
     ],
     "name": "getLicenseIndicesByIconToken",
     "outputs": [
-      { "internalType": "uint256[]", "name": "", "type": "uint256[]" }
+      {
+        "internalType": "uint256[]",
+        "name": "",
+        "type": "uint256[]"
+      }
     ],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [
-      { "internalType": "uint256", "name": "iconTokenId", "type": "uint256" },
-      { "internalType": "string", "name": "licenseType", "type": "string" },
-      { "internalType": "uint256", "name": "startDate", "type": "uint256" },
-      { "internalType": "uint256", "name": "endDate", "type": "uint256" },
-      { "internalType": "address", "name": "owner", "type": "address" },
-      { "internalType": "string", "name": "usageRight", "type": "string" }
+      {
+        "internalType": "uint256",
+        "name": "iconTokenId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "licenseType",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "startDate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "endDate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "string",
+        "name": "usageRight",
+        "type": "string"
+      }
     ],
     "name": "grant",
     "outputs": [],
@@ -263,9 +337,26 @@
   },
   {
     "inputs": [],
+    "name": "grantFee",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "licenseIndex",
     "outputs": [
-      { "internalType": "uint256", "name": "_value", "type": "uint256" }
+      {
+        "internalType": "uint256",
+        "name": "_value",
+        "type": "uint256"
+      }
     ],
     "stateMutability": "view",
     "type": "function"
@@ -273,7 +364,13 @@
   {
     "inputs": [],
     "name": "owner",
-    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
     "stateMutability": "view",
     "type": "function"
   },
@@ -286,8 +383,16 @@
   },
   {
     "inputs": [
-      { "internalType": "uint256", "name": "licenseId", "type": "uint256" },
-      { "internalType": "bool", "name": "status", "type": "bool" }
+      {
+        "internalType": "uint256",
+        "name": "licenseId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "status",
+        "type": "bool"
+      }
     ],
     "name": "revoke",
     "outputs": [],
@@ -296,7 +401,11 @@
   },
   {
     "inputs": [
-      { "internalType": "uint256", "name": "_grantFee", "type": "uint256" }
+      {
+        "internalType": "uint256",
+        "name": "_grantFee",
+        "type": "uint256"
+      }
     ],
     "name": "setGrantFee",
     "outputs": [],
@@ -305,7 +414,11 @@
   },
   {
     "inputs": [
-      { "internalType": "address", "name": "_IconToken", "type": "address" }
+      {
+        "internalType": "address",
+        "name": "_IconToken",
+        "type": "address"
+      }
     ],
     "name": "setIconTokenAddress",
     "outputs": [],
@@ -314,7 +427,11 @@
   },
   {
     "inputs": [
-      { "internalType": "address", "name": "newOwner", "type": "address" }
+      {
+        "internalType": "address",
+        "name": "newOwner",
+        "type": "address"
+      }
     ],
     "name": "transferOwnership",
     "outputs": [],
@@ -323,11 +440,36 @@
   },
   {
     "inputs": [
-      { "internalType": "uint256", "name": "licenseId", "type": "uint256" },
-      { "internalType": "string", "name": "licenseType", "type": "string" },
-      { "internalType": "uint256", "name": "startDate", "type": "uint256" },
-      { "internalType": "uint256", "name": "endDate", "type": "uint256" },
-      { "internalType": "string", "name": "usageRight", "type": "string" }
+      {
+        "internalType": "uint256",
+        "name": "licenseId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "licenseType",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "startDate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "endDate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "_owner",
+        "type": "address"
+      },
+      {
+        "internalType": "string",
+        "name": "usageRight",
+        "type": "string"
+      }
     ],
     "name": "update",
     "outputs": [],
@@ -336,13 +478,21 @@
   },
   {
     "inputs": [
-      { "internalType": "address", "name": "token", "type": "address" },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
       {
         "internalType": "address payable",
         "name": "toAddress",
         "type": "address"
       },
-      { "internalType": "uint256", "name": "amount", "type": "uint256" }
+      {
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
     ],
     "name": "withdraw",
     "outputs": [],
@@ -356,12 +506,19 @@
         "name": "toAddress",
         "type": "address"
       },
-      { "internalType": "uint256", "name": "amount", "type": "uint256" }
+      {
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
     ],
     "name": "withdrawNative",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
   },
-  { "stateMutability": "payable", "type": "receive" }
+  {
+    "stateMutability": "payable",
+    "type": "receive"
+  }
 ]
