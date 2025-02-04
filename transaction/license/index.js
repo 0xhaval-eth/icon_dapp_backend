@@ -63,6 +63,7 @@ class LicenseContract {
     statDate,
     endDate,
     usageRight,
+    owner,
     grantFee
   ) {
     try {
@@ -73,6 +74,7 @@ class LicenseContract {
           licenseType,
           statDate,
           endDate,
+          owner,
           usageRight,
           {
             value: Ethers.utils.parseUnits(grantFee, "ether"),
