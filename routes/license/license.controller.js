@@ -75,6 +75,7 @@ router.post(
         endDate,
         owner,
         usageRight,
+        grantFee
       );
 
       if (!txRes.success) {
