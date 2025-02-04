@@ -95,7 +95,7 @@ router.get("/proposal", async (req, res) => {
       TableName: TABLE_NAME,
       FilterExpression: 'isDeleted <> :deletedValue',
       ExpressionAttributeValues: {
-          ':deletedValue': { BOOL: true }, // Assuming isDeleted is a boolean
+          ':deletedValue': { S: 'deleted' }, // Assuming isDeleted is a boolean
       },
   }).promise();
   
