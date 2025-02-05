@@ -13,7 +13,17 @@ exports.proposalMiddleware = {
     proposer: Joi.string().min(1).max(255).required(),
     proposalFee: Joi.string().min(1).max(255).required(),
     tokenId: Joi.string().min(1).max(255).required(),
-    fromAddress: Joi.string().min(1).max(255).required(),
+    fullName: Joi.string().min(0).max(255).required(),
+    contactInfo: Joi.string().min(0).max(255).required(),
+    titleOfWork: Joi.string().min(0).max(255).required(),
+    fromAddress: Joi.string().min(0).max(255).required(),
+    workDescription: Joi.string().min(0).max(255).required(),
+    typeOfMedia: Joi.string().min(0).max(255).required(),
+    rightsHolder: Joi.string().min(0).max(255).required(),
+    licenseInfo: Joi.string().min(0).max(255).required(),
+    usagePermission: Joi.string().min(0).max(255).required(),
+    relatedWorks: Joi.string().min(0).max(255).required(),
+    note: Joi.string().min(0).max(255).required(),
   }),
 };
 
