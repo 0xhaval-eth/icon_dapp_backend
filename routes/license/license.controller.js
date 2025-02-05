@@ -73,8 +73,8 @@ router.post(
         licenseType,
         statDate,
         endDate,
-        owner,
         usageRight,
+        owner,
         grantFee
       );
 
