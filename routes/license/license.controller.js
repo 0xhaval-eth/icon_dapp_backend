@@ -79,7 +79,7 @@ router.post(
       );
 
       if (!txRes.success) {
-        return res.status(200).send({ success: false, error: txRes.error, owner: owner });
+        return res.status(200).send({ success: false, error: txRes.error });
       }
       return res.status(200).send({ success: true });
     } catch (e) {

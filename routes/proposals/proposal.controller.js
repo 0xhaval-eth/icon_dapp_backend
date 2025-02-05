@@ -36,7 +36,6 @@ router.post(
       const proposalFee = req.body?.proposalFee;
       const tokenId = req.body?.tokenId;
       const fromAddress = req.body?.fromAddress;
-
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.createProposal(
         type,
@@ -66,6 +65,16 @@ router.post(
         proposalFee: { S: req.body?.proposalFee || "" },
         proposal_status: { S: "Active" },
         createdAt: { S: formatDate(new Date()) || "" },
+        fullName: { S: req.body?.fullName || "" },
+        contactInfo: { S: req.body?.contactInfo || "" },
+        titleOfWork: { S: req.body?.titleOfWork || "" },
+        workDescription: { S: req.body?.workDescription || "" },
+        typeOfMedia: { S: req.body?.typeOfMedia || "" },
+        rightsHolder: { S: req.body?.rightsHolder || "" },
+        licenseInfo: { S: req.body?.licenseInfo || "" },
+        usagePermission: { S: req.body?.usagePermission || "" },
+        relatedWorks: { S: req.body?.relatedWorks || "" },
+        note: { S: req.body?.note || "" },
       };
 
       await DynamoDB.putItem(
@@ -113,7 +122,16 @@ router.get("/proposal", async (req, res) => {
         type: proposal.type?.S,
         proposer: proposal.proposer?.S,
         status: proposal.proposal_status?.S,
-        createdAt: proposal.createdAt?.S,
+        fullName: proposal.fullName?.S,
+        contactInfo: proposal.contactInfo?.S,
+        titleOfWork: proposal.titleOfWork?.S,
+        workDescription: proposal.workDescription?.S,
+        typeOfMedia: proposal.typeOfMedia?.S,
+        rightsHolder: proposal.rightsHolder?.S,
+        licenseInfo: proposal.licenseInfo?.S,
+        usagePermission: proposal.usagePermission?.S,
+        relatedWorks: proposal.relatedWorks?.S,
+        note: proposal.note?.S,
       };
     });
     res.status(200).send(data);
