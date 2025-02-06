@@ -24,6 +24,8 @@ exports.proposalMiddleware = {
     usagePermission: Joi.string().min(0).max(255).required(),
     relatedWorks: Joi.string().min(0).max(255).required(),
     note: Joi.string().min(0).max(255).required(),
+    ownerAddress: Joi.string().min(0).max(255).required(),
+    selectedTokenName: Joi.string().min(0).max(255).required(),
   }),
 };
 

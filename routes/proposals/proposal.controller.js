@@ -36,6 +36,8 @@ router.post(
       const proposalFee = req.body?.proposalFee;
       const tokenId = req.body?.tokenId;
       const fromAddress = req.body?.fromAddress;
+      const ownerAddress = req.body?.ownerAddress;
+      const selectedTokenName = req.body?.selectedTokenName;
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.createProposal(
         type,
@@ -76,7 +78,15 @@ router.post(
         relatedWorks: { S: req.body?.relatedWorks || "" },
         note: { S: req.body?.note || "" },
       };
-
+      if(Number(type) > 1) {
+        await sendNotificationByAddress({
+          address: ownerAddress,
+          title: `${selectedTokenName}`,
+          content: `${account} has created proposal to ${
+            Number(type) === 1 ? "Edit Token" : (Number(type) === 2 ? "Transfer Token" : "Dispute Token")
+          } `,
+        });
+      }
       await DynamoDB.putItem(
         {
           TableName: TABLE_NAME,
