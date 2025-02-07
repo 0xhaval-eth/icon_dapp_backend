@@ -43,7 +43,7 @@ router.post(
         sendEmail = await sendNotificationByAddress({
           address: ownerAddress,
           title: `${selectedTokenName}`,
-          content: `${account} has created proposal to ${
+          content: `${proposer} has created proposal to ${
             Number(type) === 1 ? "Edit Token" : (Number(type) === 2 ? "Transfer Token" : "Dispute Token")
           } `,
         });
