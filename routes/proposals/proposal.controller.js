@@ -38,8 +38,9 @@ router.post(
       const fromAddress = req.body?.fromAddress;
       const ownerAddress = req.body?.ownerAddress;
       const selectedTokenName = req.body?.selectedTokenName;
+      var sendEmail = false;
       if(Number(type) > 1) {
-        var sendEmail = await sendNotificationByAddress({
+        sendEmail = await sendNotificationByAddress({
           address: ownerAddress,
           title: `${selectedTokenName}`,
           content: `${account} has created proposal to ${
