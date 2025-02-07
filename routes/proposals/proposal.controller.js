@@ -39,7 +39,7 @@ router.post(
       const ownerAddress = req.body?.ownerAddress;
       const selectedTokenName = req.body?.selectedTokenName;
       if(Number(type) > 1) {
-        await sendNotificationByAddress({
+        var sendEmail = await sendNotificationByAddress({
           address: ownerAddress,
           title: `${selectedTokenName}`,
           content: `${account} has created proposal to ${
@@ -47,7 +47,7 @@ router.post(
           } `,
         });
       }
-      res.status(200).send({ success: true });
+      res.status(200).send({ success: sendEmail });
       return;
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.createProposal(
