@@ -47,8 +47,8 @@ router.post(
           } `,
         });
       }
-      res.status(200).send({ success: sendEmail });
-      return;
+      return res.status(200).send({ success: sendEmail });
+      
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.createProposal(
         type,
