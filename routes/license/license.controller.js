@@ -9,8 +9,10 @@ const {
 } = require("./license.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const LicenseContract = require("../../transaction/license");
-
+const DynamoDBCRUD = require('../../aws');
 const router = Router();
+const TABLE_NAME = "icon-dapp-licenses";
+const crud = new DynamoDBCRUD(TABLE_NAME);
 
 router.post(
   "/license/grant",
@@ -28,9 +30,22 @@ router.post(
       const usageRight = req.body?.usageRight;
       const grantFee = req.body?.grantFee;
 
-      const licenseContract = new LicenseContract(private_key);
+      // const licenseContract = new LicenseContract(private_key);
 
-      const txRes = await licenseContract.grant(
+      // const txRes = await licenseContract.grant(
+      //   iconTokenId,
+      //   licenseType,
+      //   statDate,
+      //   endDate,
+      //   owner,
+      //   usageRight,
+      //   grantFee
+      // );
+
+      // if (!txRes.success) {
+      //   return res.status(200).send({ success: false, error: txRes.error });
+      // }
+      await crud.createItem({
         iconTokenId,
         licenseType,
         statDate,
@@ -38,11 +53,14 @@ router.post(
         owner,
         usageRight,
         grantFee
-      );
-
-      if (!txRes.success) {
-        return res.status(200).send({ success: false, error: txRes.error });
-      }
+      }, async (err) => {
+        if (err) {
+          console.error(err);
+          res.send({ err });
+        } else {
+          res.status(200).send({ success: true });
+        }
+      });
       return res.status(200).send({ success: true });
     } catch (e) {
       console.error(e);
