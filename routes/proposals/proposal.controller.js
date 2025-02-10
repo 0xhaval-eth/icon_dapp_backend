@@ -21,6 +21,9 @@ const router = Router();
 
 const TABLE_NAME = "icon-dapp-proposals";
 const VOTING_TABLE_NAME = "icon-dapp-voting";
+const IPTOKEN_TABLE = "icon-dapp-icontokens";
+const DynamoDBCRUD = require("../../aws/DynamoDBCRUD")
+const crud = new DynamoDBCRUD();
 
 router.post(
   "/proposal",
@@ -39,7 +42,7 @@ router.post(
       const fromAddress = req.body?.fromAddress;
       const ownerAddress = req.body?.ownerAddress;
       const selectedTokenName = req.body?.selectedTokenName;
-      
+
       const daoContract = new IconDaoContract(private_key);
       const txRes = await daoContract.createProposal(
         type,
@@ -80,13 +83,12 @@ router.post(
         relatedWorks: { S: req.body?.relatedWorks || "" },
         note: { S: req.body?.note || "" },
       };
-      if(Number(type) > 1) {
+      if (Number(type) > 1) {
         await sendNotificationByAddress({
           address: ownerAddress,
           title: `${selectedTokenName}`,
-          content: `${proposer} has created proposal to ${
-            Number(type) === 2 ? "Edit Token" : (Number(type) === 3 ? "Transfer Token" : "Dispute Token")
-          } `,
+          content: `${proposer} has created proposal to ${Number(type) === 2 ? "Edit Token" : (Number(type) === 3 ? "Transfer Token" : "Dispute Token")
+            } `,
         });
       }
       await DynamoDB.putItem(
@@ -116,10 +118,10 @@ router.get("/proposal", async (req, res) => {
       TableName: TABLE_NAME,
       FilterExpression: 'isDeleted <> :deletedValue',
       ExpressionAttributeValues: {
-          ':deletedValue': { S: 'deleted' }, // Assuming isDeleted is a boolean
+        ':deletedValue': { S: 'deleted' }, // Assuming isDeleted is a boolean
       },
-  }).promise();
-  
+    }).promise();
+
     let data = proposals.Items.map((proposal) => {
       return {
         id: proposal.id?.S,
@@ -223,9 +225,8 @@ router.post(
       await sendNotificationByAddress({
         address: proposalOwner,
         title: `${proposalName}`,
-        content: `${
-          voteResult ? "Accepted" : "Rejected"
-        } your proposal by ${account}. Voting power: ${stakedAmount}`,
+        content: `${voteResult ? "Accepted" : "Rejected"
+          } your proposal by ${account}. Voting power: ${stakedAmount}`,
       });
 
       await DynamoDB.putItem(
@@ -269,6 +270,52 @@ router.post(
         return res.status(200).send({ success: false, error: txRes.error });
       }
       const afterrNextIdRes = await readERC721IconTokenContract.nextTokenId();
+      const proposal = await DynamoDB.getItem({
+        TableName: TABLE_NAME,
+        Key: {
+          id: { S: id },
+        }
+      }).promise();
+      if (proposal.Item) {
+        if (proposal.Item.type.S === "0" || proposal.Item.type.S === "1") {
+          if (Number(afterrNextIdRes) > Number(rNextIdRes)) {
+            const params = {
+              id: { S: String(rNextIdRes) },
+              targetAddress: { S: proposal.Item.proposer?.S || "" },
+              tokenURI: { S: proposal.Item.ipfsId?.S || "" },
+              proposalIndex: { S: proposalIndex || "" },
+              proposalId: { S: id },
+              createdAt: { S: formatDate(new Date()) || "" },
+            };
+            await crud.createItem(IPTOKEN_TABLE, params);
+          }
+        }
+        else if (proposal.Item.type.S === "2") {
+          await crud.updateItem(IPTOKEN_TABLE,
+            { id: { S: proposal.Item.tokenId.S } }, {
+            tokenURI: { S: proposal.Item.ipfsId?.S || "" },
+            proposalIndex: { S: proposalIndex || "" },
+            proposalId: { S: id },
+            updatedAt: { S: formatDate(new Date()) || "" }
+          });
+        }
+        else if (proposal.Item.type.S === "3") {
+          await crud.updateItem(IPTOKEN_TABLE,
+            { id: { S: proposal.Item.tokenId.S } }, {
+            targetAddress: { S: proposal.Item.creator?.S || "" },
+            proposalIndex: { S: proposalIndex || "" },
+            proposalId: { S: id },
+            updatedAt: { S: formatDate(new Date()) || "" }
+          });
+        }
+        else if (proposal.Item.type.S === "4") {
+          await crud.updateItem(IPTOKEN_TABLE,
+            { id: { S: proposal.Item.tokenId.S } }, {
+            burn: { BOOL: true },
+            updatedAt: { S: formatDate(new Date()) || "" }
+          });
+        }
+      }
       await DynamoDB.updateItem({
         TableName: TABLE_NAME,
         Key: {
@@ -305,14 +352,14 @@ router.post(
 
       const id = req.body?.id;
       const account = req.body?.account;
-      // const proposalIndex = req.body?.proposalIndex;
+      const proposalIndex = req.body?.proposalIndex;
 
-      // const daoContract = new IconDaoContract(private_key);
-      // const txRes = await daoContract.execute(proposalIndex);
+      const daoContract = new IconDaoContract(private_key);
+      const txRes = await daoContract.execute(proposalIndex);
 
-      // if (!txRes.success) {
-      //   return res.status(200).send({ success: false, error: txRes.error });
-      // }
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
 
       await DynamoDB.updateItem({
         TableName: TABLE_NAME,

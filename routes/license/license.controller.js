@@ -13,7 +13,7 @@ const ReadLicenseContract = require("../../transaction/license/ReadLicenseContra
 const DynamoDBCRUD = require("../../aws/DynamoDBCRUD")
 const router = Router();
 const TABLE_NAME = "icon-dapp-licenses";
-const crud = new DynamoDBCRUD(TABLE_NAME);
+const crud = new DynamoDBCRUD();
 const { formatDate } = require("../../utils");
 const { DynamoDB } = require("../../aws");
 
