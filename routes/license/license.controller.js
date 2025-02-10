@@ -1,6 +1,6 @@
 const { Router } = require("express");
 const { validate } = require("express-validation");
-
+const { v4: uuidv4 } = require("uuid");
 const { authenticateToken } = require("../../jwt/jwt.middleware");
 const {
   grantMiddleware,
@@ -9,10 +9,11 @@ const {
 } = require("./license.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const LicenseContract = require("../../transaction/license");
-const DynamoDBCRUD = require('../../aws');
+const DynamoDBCRUD = require("../../aws/DynamoDBCRUD")
 const router = Router();
 const TABLE_NAME = "icon-dapp-licenses";
 const crud = new DynamoDBCRUD(TABLE_NAME);
+const { formatDate } = require("../../utils");
 
 router.post(
   "/license/grant",
@@ -30,22 +31,9 @@ router.post(
       const usageRight = req.body?.usageRight;
       const grantFee = req.body?.grantFee;
 
-      // const licenseContract = new LicenseContract(private_key);
+      const licenseContract = new LicenseContract(private_key);
 
-      // const txRes = await licenseContract.grant(
-      //   iconTokenId,
-      //   licenseType,
-      //   statDate,
-      //   endDate,
-      //   owner,
-      //   usageRight,
-      //   grantFee
-      // );
-
-      // if (!txRes.success) {
-      //   return res.status(200).send({ success: false, error: txRes.error });
-      // }
-      await crud.createItem({
+      const txRes = await licenseContract.grant(
         iconTokenId,
         licenseType,
         statDate,
@@ -53,14 +41,25 @@ router.post(
         owner,
         usageRight,
         grantFee
-      }, async (err) => {
-        if (err) {
-          console.error(err);
-          res.send({ err });
-        } else {
-          res.status(200).send({ success: true });
-        }
-      });
+      );
+
+      if (!txRes.success) {
+        return res.status(200).send({ success: false, error: txRes.error });
+      }
+
+      const id = uuidv4();
+      const params = {
+        id: { S: id },
+        iconTokenId: { S: iconTokenId || "" },
+        licenseType: { S: licenseType || "" },
+        owner: { S: owner || "" },
+        startDate: { N: statDate.toString() },
+        endDate: { N: endDate.toString() },
+        usageRight: { S: usageRight || "" },
+        grantFee: { S: grantFee || "" },
+        createdAt: { S: formatDate(new Date()) || "" },
+      };
+      await crud.createItem(TABLE_NAME, params);
       return res.status(200).send({ success: true });
     } catch (e) {
       console.error(e);
