@@ -1,7 +1,10 @@
-const { Router } = require("express");
+const { Router, response } = require("express");
 const json = require("./json");
 const ReadLicenseContract = require("../../transaction/license/ReadLicenseContract");
 const ReadERC721IconTokenContract = require("../../transaction/ERC721IconTokenContract/ReadERC721IconTokenContract");
+const { DynamoDB } = require("../../aws");
+const config = require("../../config");
+const { LICENSE_TABLE_NAME, IPTOKEN_TABLE_NAME } = config;
 
 const router = Router();
 
@@ -26,6 +29,63 @@ router.get("/apis/license/indices/:iconId", async (req, res) => {
   res.send(json(licenseIndices));
 });
 
+router.get("/apis/license", async (req, res) => {
+  const { startDate, endDate, licenseType, iconTokenId, licenseOwner, usageRight, createdAt } = req.query;
+  const filterExpressions = [];
+  const expressionAttributeValues = {};
+  if (startDate) {
+    const unixTimestamp = +new Date(startDate) / 1000;
+    filterExpressions.push("startDate = :startDate");
+    expressionAttributeValues[":startDate"] = { N: String(unixTimestamp) };
+  }
+  if (endDate) {
+    const unixTimestamp = +new Date(endDate) / 1000;
+    console.log(unixTimestamp)
+    filterExpressions.push("endDate = :endDate");
+    expressionAttributeValues[":endDate"] = { N: String(unixTimestamp) };
+  }
+  if (licenseType) {
+    filterExpressions.push("contains(licenseType, :licenseType)");
+    expressionAttributeValues[":licenseType"] = { S: licenseType.toLowerCase() };
+  }
+  if (iconTokenId) {
+    filterExpressions.push("iconTokenId = :iconTokenId");
+    expressionAttributeValues[":iconTokenId"] = { S: iconTokenId };
+  }
+  if (licenseOwner) {
+    filterExpressions.push("contains(licenseOwner, :licenseOwner)");
+    expressionAttributeValues[":licenseOwner"] = { S: licenseOwner.toLowerCase() };
+  }
+  if (usageRight) {
+    filterExpressions.push("contains(usageRight, :usageRight)");
+    expressionAttributeValues[":usageRight"] = { S: usageRight };
+  }
+  const params = {
+    TableName: LICENSE_TABLE_NAME, // Replace with your DynamoDB table name
+    FilterExpression: filterExpressions.join(" AND "),
+    ExpressionAttributeValues: expressionAttributeValues,
+  };
+  try {
+    const data = await DynamoDB.scan(params).promise();
+    const resData = data.Items.map((license) => {
+      return {
+        id: license.id?.S,
+        licenseOwner: license.licenseOwner?.S,
+        endDate: new Date(parseInt(license.endDate?.N.toString()) * 1000).toDateString(),
+        grantFee: license.grantFee?.S,
+        licenseType: license.licenseType?.S,
+        updatedAt: license.updatedAt?.S,
+        startDate: new Date(parseInt(license.startDate?.N.toString()) * 1000).toDateString(),
+        usageRight: license.usageRight?.S,
+      }
+    })
+    return res.json(resData);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+});
+
 router.get("/apis/ip-token/ownerOf/:iconId", async (req, res) => {
   const iconId = req.params.iconId;
 
@@ -45,5 +105,133 @@ router.get("/apis/ip-token/tokenURI/:iconId", async (req, res) => {
 
   res.send(json({ uri }));
 });
+
+router.get("/apis/ip-token", async (req, res) => {
+  const { targetAddress, tokenURI, title, description, creator,
+    licenseType, image, proposaltype, proposer, proposalstatus, fullName, contactInfo, titleOfWork, workDescription, typeOfMedia, rightsHolder,
+    licenseInfo, usagePermission, relatedWorks, note } = req.query;
+  const filterExpressions = [];
+  const expressionAttributeValues = {};
+  if (usagePermission) {
+    filterExpressions.push("contains(usagePermission, :usagePermission)");
+    expressionAttributeValues[":usagePermission"] = { S: usagePermission };
+  }
+  if (relatedWorks) {
+    filterExpressions.push("contains(relatedWorks, :relatedWorks)");
+    expressionAttributeValues[":relatedWorks"] = { S: relatedWorks };
+  }
+  if (note) {
+    filterExpressions.push("contains(note, :note)");
+    expressionAttributeValues[":note"] = { S: note };
+  }
+  if (licenseInfo) {
+    filterExpressions.push("contains(licenseInfo, :licenseInfo)");
+    expressionAttributeValues[":licenseInfo"] = { S: licenseInfo };
+  }
+
+  if (proposalstatus) {
+    filterExpressions.push("contains(proposalstatus, :proposalstatus)");
+    expressionAttributeValues[":proposalstatus"] = { S: proposer };
+  }
+  if (fullName) {
+    filterExpressions.push("contains(fullName, :fullName)");
+    expressionAttributeValues[":fullName"] = { S: fullName };
+  }
+  if (contactInfo) {
+    filterExpressions.push("contains(contactInfo, :contactInfo)");
+    expressionAttributeValues[":contactInfo"] = { S: contactInfo };
+  }
+  if (titleOfWork) {
+    filterExpressions.push("contains(titleOfWork, :titleOfWork)");
+    expressionAttributeValues[":titleOfWork"] = { S: titleOfWork };
+  }
+  if (workDescription) {
+    filterExpressions.push("contains(workDescription, :workDescription)");
+    expressionAttributeValues[":workDescription"] = { S: workDescription };
+  }
+  if (typeOfMedia) {
+    filterExpressions.push("contains(typeOfMedia, :typeOfMedia)");
+    expressionAttributeValues[":typeOfMedia"] = { S: typeOfMedia };
+  }
+  if (creator) {
+    filterExpressions.push("contains(creator, :creator)");
+    expressionAttributeValues[":creator"] = { S: creator };
+  }
+  if (licenseType) {
+    filterExpressions.push("contains(licenseType, :licenseType)");
+    expressionAttributeValues[":licenseType"] = { S: licenseType };
+  }
+  if (image) {
+    filterExpressions.push("contains(image, :image)");
+    expressionAttributeValues[":image"] = { S: image };
+  }
+  if (proposaltype) {
+    filterExpressions.push("contains(proposaltype, :proposaltype)");
+    expressionAttributeValues[":description"] = { S: proposaltype };
+  }
+  if (proposer) {
+    filterExpressions.push("contains(proposer, :proposer)");
+    expressionAttributeValues[":proposer"] = { S: proposer };
+  }
+  if (targetAddress) {
+    filterExpressions.push("contains(targetAddress, :targetAddress)");
+    expressionAttributeValues[":targetAddress"] = { S: targetAddress.toLowerCase() };
+  }
+  if (tokenURI) {
+    filterExpressions.push("tokenURI = :tokenURI");
+    expressionAttributeValues[":tokenURI"] = { S: tokenURI };
+  }
+  if (title) {
+    filterExpressions.push("contains(title, :title)");
+    expressionAttributeValues[":title"] = { S: title.toLowerCase() };
+  }
+  if (description) {
+    filterExpressions.push("contains(description, :description)");
+    expressionAttributeValues[":description"] = { S: description };
+  }
+  filterExpressions.push("isDeleted <> :deletedValue");
+  expressionAttributeValues[":deletedValue"] = { S: 'deleted' };
+  try {
+    const params = {
+      TableName: IPTOKEN_TABLE_NAME, // Replace with your DynamoDB table name
+      FilterExpression: filterExpressions.join(" AND "),
+      ExpressionAttributeValues: expressionAttributeValues,
+    };
+    const data = await DynamoDB.scan(params).promise();
+    const resData = data.Items.map((token) => {
+      return {
+        id: token.id?.S,
+        targetAddress: token.proposer?.S,
+        tokenURI: token.ipfsId?.S,
+        proposalIndex: token.proposalIndex.S,
+        proposalId: token.proposalId?.S,
+        createdAt: token.createdAt?.S,
+        description: token.description?.S,
+        creator: token.creator?.S,
+        licenseType: token.licenseType?.S,
+        image: token.image?.S,
+        ipfsId: token.ipfsId?.S,
+        type: token.type?.S,
+        proposer: token.proposer?.S,
+        status: token.token_status?.S,
+        fullName: token.fullName?.S,
+        contactInfo: token.contactInfo?.S,
+        titleOfWork: token.titleOfWork?.S,
+        workDescription: token.workDescription?.S,
+        typeOfMedia: token.typeOfMedia?.S,
+        rightsHolder: token.rightsHolder?.S,
+        licenseInfo: token.licenseInfo?.S,
+        usagePermission: token.usagePermission?.S,
+        relatedWorks: token.relatedWorks?.S,
+        note: token.note?.S,
+      }
+    })
+    return res.json(resData);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+});
+
 
 module.exports = router;

@@ -9,3 +9,8 @@ exports.ICON_DAO_ADDRESS = "0x5E0004a1166D9Ef4a14ECA7B7C4baE08e96E1974";
 
 exports.EMPTY_TOKEN_ID = 0;
 exports.ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
+exports.LICENSE_TABLE_NAME = "icon-dapp-licenses";
+exports.IPTOKEN_TABLE_NAME = "icon-dapp-icontokens";
+exports.PROPOSAL_TABLE_NAME = "icon-dapp-proposals";
+exports.VOTING_TABLE_NAME = "icon-dapp-voting";
+exports.USER_TABLE_NAME = "icon-dapp-users";
