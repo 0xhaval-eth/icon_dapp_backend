@@ -9,11 +9,13 @@ const {
 } = require("./license.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const LicenseContract = require("../../transaction/license");
+const ReadLicenseContract = require("../../transaction/license/ReadLicenseContract");
 const DynamoDBCRUD = require("../../aws/DynamoDBCRUD")
 const router = Router();
 const TABLE_NAME = "icon-dapp-licenses";
 const crud = new DynamoDBCRUD(TABLE_NAME);
 const { formatDate } = require("../../utils");
+const { DynamoDB } = require("../../aws");
 
 router.post(
   "/license/grant",
@@ -30,9 +32,10 @@ router.post(
       const owner = req.body?.owner;
       const usageRight = req.body?.usageRight;
       const grantFee = req.body?.grantFee;
+      const readLicenseContract = new ReadLicenseContract(private_key);
+      const indexRes = await readLicenseContract.getLicenseIndex();
 
       const licenseContract = new LicenseContract(private_key);
-
       const txRes = await licenseContract.grant(
         iconTokenId,
         licenseType,
@@ -42,24 +45,24 @@ router.post(
         usageRight,
         grantFee
       );
-
+      const afterIndexRes = await readLicenseContract.getLicenseIndex();
       if (!txRes.success) {
         return res.status(200).send({ success: false, error: txRes.error });
       }
-
-      const id = uuidv4();
-      const params = {
-        id: { S: id },
-        iconTokenId: { S: iconTokenId || "" },
-        licenseType: { S: licenseType || "" },
-        owner: { S: owner || "" },
-        startDate: { N: statDate.toString() },
-        endDate: { N: endDate.toString() },
-        usageRight: { S: usageRight || "" },
-        grantFee: { S: grantFee || "" },
-        createdAt: { S: formatDate(new Date()) || "" },
-      };
-      await crud.createItem(TABLE_NAME, params);
+      if (Number(afterIndexRes) > Number(indexRes)) {
+        const params = {
+          id: { S: String(indexRes) },
+          iconTokenId: { S: iconTokenId || "" },
+          licenseType: { S: licenseType || "" },
+          licenseOwner: { S: owner || "" },
+          startDate: { N: statDate.toString() },
+          endDate: { N: endDate.toString() },
+          usageRight: { S: usageRight || "" },
+          grantFee: { S: grantFee || "" },
+          createdAt: { S: formatDate(new Date()) || "" },
+        };
+        await crud.createItem(TABLE_NAME, params);
+      }
       return res.status(200).send({ success: true });
     } catch (e) {
       console.error(e);
@@ -98,6 +101,17 @@ router.post(
       if (!txRes.success) {
         return res.status(200).send({ success: false, error: txRes.error });
       }
+
+      await crud.updateItem(TABLE_NAME,
+        { id: { S: licenseId } }, {
+        licenseType: { S: licenseType || "" },
+        licenseOwner: { S: owner || "" },
+        startDate: { N: statDate.toString() },
+        endDate: { N: endDate.toString() },
+        usageRight: { S: usageRight || "" },
+        grantFee: { S: grantFee || "" },
+        updatedAt: { S: formatDate(new Date()) || "" }
+      });
       return res.status(200).send({ success: true });
     } catch (e) {
       console.error(e);
@@ -119,12 +133,18 @@ router.post(
       const status = req.body?.status;
 
       const licenseContract = new LicenseContract(private_key);
-
       const txRes = await licenseContract.revoke(licenseId, status);
 
       if (!txRes.success) {
         return res.status(200).send({ success: false, error: txRes.error });
       }
+      await crud.updateItem(TABLE_NAME,
+        { id: { S: licenseId } }, {
+        enabled: {
+          BOOL: status
+        },
+        updatedAt: { S: formatDate(new Date()) || "" }
+      });
       return res.status(200).send({ success: true });
     } catch (e) {
       console.error(e);

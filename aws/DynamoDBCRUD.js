@@ -11,23 +11,23 @@ class DynamoDBCRUD {
       ).promise();
   }
 
+  async updateItem(tableName, key, updatedAttributes) {
+    const params = {
+        TableName: tableName,
+        Key: key,
+        UpdateExpression: 'set ' + Object.keys(updatedAttributes).map((k) => `${k} = :${k}`).join(', '),
+        ExpressionAttributeValues: Object.fromEntries(Object.entries(updatedAttributes).map(([k, v]) => [`:${k}`, v])),
+        ReturnValues: 'UPDATED_NEW',
+    };
+    return DynamoDB.updateItem(params).promise();
+}
+
   async readItem(key) {
       const params = {
           TableName: this.tableName,
           Key: key,
       };
       return this.dynamoDB.get(params).promise();
-  }
-
-  async updateItem(key, updatedAttributes) {
-      const params = {
-          TableName: this.tableName,
-          Key: key,
-          UpdateExpression: 'set ' + Object.keys(updatedAttributes).map((k) => `${k} = :${k}`).join(', '),
-          ExpressionAttributeValues: Object.fromEntries(Object.entries(updatedAttributes).map(([k, v]) => [`:${k}`, v])),
-          ReturnValues: 'UPDATED_NEW',
-      };
-      return this.dynamoDB.update(params).promise();
   }
 
   async deleteItem(key) {

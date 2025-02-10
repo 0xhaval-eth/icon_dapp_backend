@@ -14,6 +14,7 @@ const {
 } = require("./proposal.middleware");
 const { walletDecrypt } = require("../../crypto/wallet.encrypt");
 const IconDaoContract = require("../../transaction/dao-contract");
+const ReadERC721IconTokenContract = require("../../transaction/ERC721IconTokenContract/ReadERC721IconTokenContract");
 const { sendNotificationByAddress } = require("../../notifications");
 
 const router = Router();
@@ -84,7 +85,7 @@ router.post(
           address: ownerAddress,
           title: `${selectedTokenName}`,
           content: `${proposer} has created proposal to ${
-            Number(type) === 1 ? "Edit Token" : (Number(type) === 2 ? "Transfer Token" : "Dispute Token")
+            Number(type) === 2 ? "Edit Token" : (Number(type) === 3 ? "Transfer Token" : "Dispute Token")
           } `,
         });
       }
@@ -261,12 +262,13 @@ router.post(
       const proposalIndex = req.body?.proposalIndex;
 
       const daoContract = new IconDaoContract(private_key);
+      const readERC721IconTokenContract = new ReadERC721IconTokenContract(private_key);
+      const rNextIdRes = await readERC721IconTokenContract.nextTokenId();
       const txRes = await daoContract.execute(proposalIndex);
-
       if (!txRes.success) {
         return res.status(200).send({ success: false, error: txRes.error });
       }
-
+      const afterrNextIdRes = await readERC721IconTokenContract.nextTokenId();
       await DynamoDB.updateItem({
         TableName: TABLE_NAME,
         Key: {

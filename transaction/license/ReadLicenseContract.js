@@ -27,6 +27,13 @@ class ReadLicenseContract {
       .call()
       .catch((e) => e);
   }
+
+  async getLicenseIndex() {
+    return await this.licenseContractInstance.methods
+      .licenseIndex()
+      .call()
+      .catch((e) => e);
+  }
 }
 
 module.exports = ReadLicenseContract;
