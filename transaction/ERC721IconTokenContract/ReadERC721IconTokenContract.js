@@ -27,6 +27,13 @@ class ReadERC721IconTokenContract {
       .call()
       .catch((e) => e);
   }
+
+  async nextTokenId() {
+    return await this.erc721IconTokenInstance.methods
+      .nextTokenId()
+      .call()
+      .catch((e) => e);
+  }
 }
 
 
