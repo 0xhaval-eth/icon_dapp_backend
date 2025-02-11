@@ -46,18 +46,18 @@ router.get("/apis/license", async (req, res) => {
   }
   if (licenseType) {
     filterExpressions.push("contains(licenseType, :licenseType)");
-    expressionAttributeValues[":licenseType"] = { S: licenseType.toLowerCase() };
+    expressionAttributeValues[":licenseType_lower"] = { S: licenseType.toLowerCase() };
   }
   if (iconTokenId) {
     filterExpressions.push("iconTokenId = :iconTokenId");
-    expressionAttributeValues[":iconTokenId"] = { S: iconTokenId };
+    expressionAttributeValues[":iconTokenId_lower"] = { S: iconTokenId };
   }
   if (licenseOwner) {
     filterExpressions.push("contains(licenseOwner, :licenseOwner)");
-    expressionAttributeValues[":licenseOwner"] = { S: licenseOwner.toLowerCase() };
+    expressionAttributeValues[":licenseOwner_lower"] = { S: licenseOwner.toLowerCase() };
   }
   if (usageRight) {
-    filterExpressions.push("contains(usageRight, :usageRight)");
+    filterExpressions.push("contains(usageRight_lower, :usageRight)");
     expressionAttributeValues[":usageRight"] = { S: usageRight };
   }
   const params = {
@@ -113,80 +113,80 @@ router.get("/apis/ip-token", async (req, res) => {
   const filterExpressions = [];
   const expressionAttributeValues = {};
   if (usagePermission) {
-    filterExpressions.push("contains(usagePermission, :usagePermission)");
+    filterExpressions.push("contains(usagePermission_lower, :usagePermission)");
     expressionAttributeValues[":usagePermission"] = { S: usagePermission };
   }
   if (relatedWorks) {
-    filterExpressions.push("contains(relatedWorks, :relatedWorks)");
+    filterExpressions.push("contains(relatedWorks_lower, :relatedWorks)");
     expressionAttributeValues[":relatedWorks"] = { S: relatedWorks };
   }
   if (note) {
-    filterExpressions.push("contains(note, :note)");
+    filterExpressions.push("contains(note_lower, :note)");
     expressionAttributeValues[":note"] = { S: note };
   }
   if (licenseInfo) {
-    filterExpressions.push("contains(licenseInfo, :licenseInfo)");
+    filterExpressions.push("contains(licenseInfo_lower, :licenseInfo)");
     expressionAttributeValues[":licenseInfo"] = { S: licenseInfo };
   }
 
   if (proposalstatus) {
-    filterExpressions.push("contains(proposalstatus, :proposalstatus)");
+    filterExpressions.push("contains(proposalstatus_lower, :proposalstatus)");
     expressionAttributeValues[":proposalstatus"] = { S: proposer };
   }
   if (fullName) {
-    filterExpressions.push("contains(fullName, :fullName)");
+    filterExpressions.push("contains(fullName_lower, :fullName)");
     expressionAttributeValues[":fullName"] = { S: fullName };
   }
   if (contactInfo) {
-    filterExpressions.push("contains(contactInfo, :contactInfo)");
+    filterExpressions.push("contains(contactInfo_lower, :contactInfo)");
     expressionAttributeValues[":contactInfo"] = { S: contactInfo };
   }
   if (titleOfWork) {
-    filterExpressions.push("contains(titleOfWork, :titleOfWork)");
+    filterExpressions.push("contains(titleOfWork_lower, :titleOfWork)");
     expressionAttributeValues[":titleOfWork"] = { S: titleOfWork };
   }
   if (workDescription) {
-    filterExpressions.push("contains(workDescription, :workDescription)");
+    filterExpressions.push("contains(workDescription_lower, :workDescription)");
     expressionAttributeValues[":workDescription"] = { S: workDescription };
   }
   if (typeOfMedia) {
-    filterExpressions.push("contains(typeOfMedia, :typeOfMedia)");
+    filterExpressions.push("contains(typeOfMedia_lower, :typeOfMedia)");
     expressionAttributeValues[":typeOfMedia"] = { S: typeOfMedia };
   }
   if (creator) {
-    filterExpressions.push("contains(creator, :creator)");
+    filterExpressions.push("contains(creator_lower, :creator)");
     expressionAttributeValues[":creator"] = { S: creator };
   }
   if (licenseType) {
-    filterExpressions.push("contains(licenseType, :licenseType)");
+    filterExpressions.push("contains(licenseType_lower, :licenseType)");
     expressionAttributeValues[":licenseType"] = { S: licenseType };
   }
   if (image) {
-    filterExpressions.push("contains(image, :image)");
+    filterExpressions.push("contains(image_lower, :image)");
     expressionAttributeValues[":image"] = { S: image };
   }
   if (proposaltype) {
-    filterExpressions.push("contains(proposaltype, :proposaltype)");
+    filterExpressions.push("contains(proposaltype_lower, :proposaltype)");
     expressionAttributeValues[":description"] = { S: proposaltype };
   }
   if (proposer) {
-    filterExpressions.push("contains(proposer, :proposer)");
+    filterExpressions.push("contains(proposer_lower, :proposer)");
     expressionAttributeValues[":proposer"] = { S: proposer };
   }
   if (targetAddress) {
-    filterExpressions.push("contains(targetAddress, :targetAddress)");
+    filterExpressions.push("contains(targetAddress_lower, :targetAddress)");
     expressionAttributeValues[":targetAddress"] = { S: targetAddress.toLowerCase() };
   }
   if (tokenURI) {
-    filterExpressions.push("tokenURI = :tokenURI");
+    filterExpressions.push("tokenURI_lower = :tokenURI");
     expressionAttributeValues[":tokenURI"] = { S: tokenURI };
   }
   if (title) {
-    filterExpressions.push("contains(title, :title)");
+    filterExpressions.push("contains(title_lower, :title)");
     expressionAttributeValues[":title"] = { S: title.toLowerCase() };
   }
   if (description) {
-    filterExpressions.push("contains(description, :description)");
+    filterExpressions.push("contains(description_lower, :description)");
     expressionAttributeValues[":description"] = { S: description };
   }
   filterExpressions.push("isDeleted <> :deletedValue");

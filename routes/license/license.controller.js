@@ -58,7 +58,10 @@ router.post(
           startDate: { N: statDate.toString() },
           endDate: { N: endDate.toString() },
           usageRight: { S: usageRight || "" },
-          grantFee: { S: grantFee || "" },
+          iconTokenId_lower: { S: iconTokenId.toLowerCase() || "" },
+          licenseType_lower: { S: licenseType.toLowerCase() || "" },
+          licenseOwner_lower: { S: owner.toLowerCase() || "" },
+          usageRight_lower: { S: usageRight.toLowerCase() || "" },
           createdAt: { S: formatDate(new Date()) || "" },
         };
         await crud.createItem(TABLE_NAME, params);

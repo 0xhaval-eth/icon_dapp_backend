@@ -304,6 +304,28 @@ router.post(
               usagePermission: { S: proposal.Item.usagePermission?.S || "" },
               relatedWorks: { S: proposal.Item.relatedWorks?.S || "" },
               note: { S: proposal.Item.note?.S || "" },
+
+              targetAddress_lower: { S: proposal.Item.proposer?.S.toLowerCase() || "" },
+              tokenURI_lower: { S: proposal.Item.ipfsId?.S.toLowerCase() || "" },
+              proposalId_lower: { S: id.toLowerCase() },
+              title_lower: { S: proposal.Item.name?.S.toLowerCase() || "" },
+              description_lower: { S: proposal.Item.description?.S.toLowerCase() || "" },
+              creator_lower: { S: proposal.Item.creator?.S.toLowerCase() || "" },
+              licenseType_lower: { S: proposal.Item.licenseType?.S.toLowerCase() || "" },
+              image_lower: { S: proposal.Item.image?.S.toLowerCase() || "" },
+              proposaltype_lower: { S: proposal.Item.type?.S.toLowerCase() || "" },
+              proposer_lower: { S: proposal.Item.proposer?.S.toLowerCase() || "" },
+              proposalstatus_lower: { S: proposal.Item.status?.S.toLowerCase() || "" },
+              fullName_lower: { S: proposal.Item.fullName?.S.toLowerCase() || "" },
+              contactInfo_lower: { S: proposal.Item.contactInfo?.S.toLowerCase() || "" },
+              titleOfWork_lower: { S: proposal.Item.titleOfWork?.S.toLowerCase() || "" },
+              workDescription_lower: { S: proposal.Item.workDescription?.S.toLowerCase() || "" },
+              typeOfMedia_lower: { S: proposal.Item.typeOfMedia?.S.toLowerCase() || "" },
+              rightsHolder_lower: { S: proposal.Item.rightsHolder?.S.toLowerCase() || "" },
+              licenseInfo_lower: { S: proposal.Item.licenseInfo?.S.toLowerCase() || "" },
+              usagePermission_lower: { S: proposal.Item.usagePermission?.S.toLowerCase() || "" },
+              relatedWorks_lower: { S: proposal.Item.relatedWorks?.S.toLowerCase() || "" },
+              note_lower: { S: proposal.Item.note?.S.toLowerCase() || "" },
             };
             await crud.createItem(IPTOKEN_TABLE, params);
           }
