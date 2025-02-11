@@ -58,7 +58,7 @@ router.post(
           startDate: { N: statDate.toString() },
           endDate: { N: endDate.toString() },
           usageRight: { S: usageRight || "" },
-          iconTokenId_lower: { S: iconTokenId.toLowerCase() || "" },
+          // iconTokenId_lower: { S: iconTokenId.toLowerCase() || "" },
           licenseType_lower: { S: licenseType.toLowerCase() || "" },
           licenseOwner_lower: { S: owner.toLowerCase() || "" },
           usageRight_lower: { S: usageRight.toLowerCase() || "" },
@@ -91,19 +91,19 @@ router.post(
       const owner = req.body?.owner;
       const licenseContract = new LicenseContract(private_key);
 
-      const txRes = await licenseContract.update(
-        licenseId,
-        licenseType,
-        statDate,
-        endDate,
-        usageRight,
-        owner,
-        grantFee
-      );
+      // const txRes = await licenseContract.update(
+      //   licenseId,
+      //   licenseType,
+      //   statDate,
+      //   endDate,
+      //   usageRight,
+      //   owner,
+      //   grantFee
+      // );
 
-      if (!txRes.success) {
-        return res.status(200).send({ success: false, error: txRes.error });
-      }
+      // if (!txRes.success) {
+      //   return res.status(200).send({ success: false, error: txRes.error });
+      // }
 
       await crud.updateItem(TABLE_NAME,
         { id: { S: licenseId } }, {
@@ -113,6 +113,10 @@ router.post(
         endDate: { N: endDate.toString() },
         usageRight: { S: usageRight || "" },
         grantFee: { S: grantFee || "" },
+        // iconTokenId_lower: { S: iconTokenId.toLowerCase() || "" },
+        licenseType_lower: { S: licenseType.toLowerCase() || "" },
+        licenseOwner_lower: { S: owner.toLowerCase() || "" },
+        usageRight_lower: { S: usageRight.toLowerCase() || "" },
         updatedAt: { S: formatDate(new Date()) || "" }
       });
       return res.status(200).send({ success: true });

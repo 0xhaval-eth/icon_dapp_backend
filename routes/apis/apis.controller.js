@@ -40,21 +40,20 @@ router.get("/apis/license", async (req, res) => {
   }
   if (endDate) {
     const unixTimestamp = +new Date(endDate) / 1000;
-    console.log(unixTimestamp)
     filterExpressions.push("endDate = :endDate");
     expressionAttributeValues[":endDate"] = { N: String(unixTimestamp) };
   }
   if (licenseType) {
-    filterExpressions.push("contains(licenseType, :licenseType)");
-    expressionAttributeValues[":licenseType_lower"] = { S: licenseType.toLowerCase() };
+    filterExpressions.push("contains(licenseType_lower, :licenseType)");
+    expressionAttributeValues[":licenseType"] = { S: licenseType.toLowerCase() };
   }
   if (iconTokenId) {
     filterExpressions.push("iconTokenId = :iconTokenId");
-    expressionAttributeValues[":iconTokenId_lower"] = { S: iconTokenId };
+    expressionAttributeValues[":iconTokenId"] = { S: iconTokenId };
   }
   if (licenseOwner) {
-    filterExpressions.push("contains(licenseOwner, :licenseOwner)");
-    expressionAttributeValues[":licenseOwner_lower"] = { S: licenseOwner.toLowerCase() };
+    filterExpressions.push("contains(licenseOwner_lower, :licenseOwner)");
+    expressionAttributeValues[":licenseOwner"] = { S: licenseOwner.toLowerCase() };
   }
   if (usageRight) {
     filterExpressions.push("contains(usageRight_lower, :usageRight)");
@@ -167,7 +166,7 @@ router.get("/apis/ip-token", async (req, res) => {
   }
   if (proposaltype) {
     filterExpressions.push("contains(proposaltype_lower, :proposaltype)");
-    expressionAttributeValues[":description"] = { S: proposaltype };
+    expressionAttributeValues[":proposaltype"] = { S: proposaltype };
   }
   if (proposer) {
     filterExpressions.push("contains(proposer_lower, :proposer)");
