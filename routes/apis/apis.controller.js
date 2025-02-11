@@ -232,5 +232,56 @@ router.get("/apis/ip-token", async (req, res) => {
   }
 });
 
+router.get("/apis/ip-token/image-hash/:imageHash", async (req, res) => {
+  const imageHash = req.params.imageHash;
+  const filterExpressions = [];
+  const expressionAttributeValues = {};
+  if (!imageHash) {
+    return res.status(200).json([]);
+  }
+  filterExpressions.push("contains(image, :image)");
+  expressionAttributeValues[":image"] = { S: imageHash };
+  try {
+    const params = {
+      TableName: IPTOKEN_TABLE_NAME, // Replace with your DynamoDB table name
+      FilterExpression: filterExpressions.join(" AND "),
+      ExpressionAttributeValues: expressionAttributeValues,
+    };
+    const data = await DynamoDB.scan(params).promise();
+    const resData = data.Items.map((token) => {
+      return {
+        id: token.id?.S,
+        targetAddress: token.proposer?.S,
+        tokenURI: token.ipfsId?.S,
+        proposalIndex: token.proposalIndex.S,
+        proposalId: token.proposalId?.S,
+        createdAt: token.createdAt?.S,
+        description: token.description?.S,
+        creator: token.creator?.S,
+        licenseType: token.licenseType?.S,
+        image: token.image?.S,
+        ipfsId: token.ipfsId?.S,
+        type: token.type?.S,
+        proposer: token.proposer?.S,
+        status: token.token_status?.S,
+        fullName: token.fullName?.S,
+        contactInfo: token.contactInfo?.S,
+        titleOfWork: token.titleOfWork?.S,
+        workDescription: token.workDescription?.S,
+        typeOfMedia: token.typeOfMedia?.S,
+        rightsHolder: token.rightsHolder?.S,
+        licenseInfo: token.licenseInfo?.S,
+        usagePermission: token.usagePermission?.S,
+        relatedWorks: token.relatedWorks?.S,
+        note: token.note?.S,
+      }
+    })
+    return res.json(resData);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+});
+
 
 module.exports = router;
