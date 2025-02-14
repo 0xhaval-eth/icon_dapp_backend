@@ -22,6 +22,7 @@ const router = Router();
 const TABLE_NAME = "icon-dapp-proposals";
 const VOTING_TABLE_NAME = "icon-dapp-voting";
 const IPTOKEN_TABLE = "icon-dapp-icontokens";
+const USER_TABLE_NAME = "icon-dapp-users";
 const DynamoDBCRUD = require("../../aws/DynamoDBCRUD")
 const crud = new DynamoDBCRUD();
 
@@ -121,8 +122,11 @@ router.get("/proposal", async (req, res) => {
         ':deletedValue': { S: 'deleted' }, // Assuming isDeleted is a boolean
       },
     }).promise();
-
+    const users = await DynamoDB.scan({
+      TableName: USER_TABLE_NAME
+    }).promise();
     let data = proposals.Items.map((proposal) => {
+      var user = users.Items.find(u => u.address?.S === proposal.proposer?.S);
       return {
         id: proposal.id?.S,
         index: proposal.index?.S,
@@ -146,12 +150,16 @@ router.get("/proposal", async (req, res) => {
         usagePermission: proposal.usagePermission?.S,
         relatedWorks: proposal.relatedWorks?.S,
         note: proposal.note?.S,
+        twitter: (user ? user.twitter?.S : ""),
+        facebook: (user ? user.facebook?.S : ""),
+        linkedin: (user ? user.linkedin?.S : ""),
+        tiktok: (user ? user.tiktok?.S : ""),
       };
     });
     res.status(200).send(data);
   } catch (e) {
-    console.error(error);
-    res.status(500).send({ error });
+    console.error(e);
+    res.status(500).send({ e });
   }
 });
 

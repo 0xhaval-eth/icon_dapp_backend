@@ -36,7 +36,7 @@ router.get(
         twitter: userItem?.twitter?.S,
         facebook: userItem?.facebook?.S,
         linkedin: userItem?.linkedin?.S,
-        github: userItem?.github?.S,
+        tiktok: userItem?.tiktok?.S,
       });
     } catch (err) {
       console.error(err);
@@ -214,7 +214,7 @@ router.post(
       const twitter = req.body.twitter;
       const facebook = req.body.facebook;
       const linkedin = req.body.linkedin;
-      const github = req.body.github;
+      const tiktok = req.body.tiktok;
 
       const user = await DynamoDB.getItem({
         TableName: TABLE_NAME,
@@ -230,7 +230,7 @@ router.post(
         Key: {
           email: { S: email },
         },
-        UpdateExpression: "set twitter = :twitter, facebook = :facebook, linkedin = :linkedin, github = :github",
+        UpdateExpression: "set twitter = :twitter, facebook = :facebook, linkedin = :linkedin, tiktok = :tiktok",
         ExpressionAttributeValues: {
           ":twitter": {
             S: twitter,
@@ -241,8 +241,8 @@ router.post(
           ":linkedin": {
             S: linkedin,
           },
-          ":github": {
-            S: github,
+          ":tiktok": {
+            S: tiktok,
           },
         },
         ReturnValues: "ALL_NEW",

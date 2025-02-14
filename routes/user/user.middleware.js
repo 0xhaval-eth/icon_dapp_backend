@@ -33,6 +33,6 @@ exports.socialMiddleware = {
     twitter: Joi.string().min(0).max(255),
     facebook: Joi.string().min(0).max(255),
     linkedin: Joi.string().min(0).max(255),
-    github: Joi.string().min(0).max(255),
+    tiktok: Joi.string().min(0).max(255),
   }),
 };
