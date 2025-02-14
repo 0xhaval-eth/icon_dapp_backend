@@ -26,3 +26,13 @@ exports.loginMiddleware = {
     password: Joi.string().min(4).max(20).required(),
   }),
 };
+
+exports.socialMiddleware = {
+  body: Joi.object({
+    email: Joi.string().email().required(),
+    twitter: Joi.string().min(0).max(255),
+    facebook: Joi.string().min(0).max(255),
+    linkedin: Joi.string().min(0).max(255),
+    github: Joi.string().min(0).max(255),
+  }),
+};

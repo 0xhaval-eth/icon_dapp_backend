@@ -33,6 +33,10 @@ router.get(
         address: userItem?.address?.S,
         kycVerified: userItem?.kycVerified?.S,
         passwordStatus: !!userItem?.password?.S,
+        twitter: userItem?.twitter?.S,
+        facebook: userItem?.facebook?.S,
+        linkedin: userItem?.linkedin?.S,
+        github: userItem?.github?.S,
       });
     } catch (err) {
       console.error(err);
@@ -193,6 +197,64 @@ router.post(
         result: "success",
         jwt: generateAccessToken({ email, private_key }),
         account: account,
+      });
+    } catch (err) {
+      console.error(err);
+      res.send({ err });
+    }
+  }
+);
+
+router.post(
+  "/user/social",
+  validate(userMiddleware.socialMiddleware),
+  async (req, res) => {
+    try {
+      const email = req.body.email;
+      const twitter = req.body.twitter;
+      const facebook = req.body.facebook;
+      const linkedin = req.body.linkedin;
+      const github = req.body.github;
+
+      const user = await DynamoDB.getItem({
+        TableName: TABLE_NAME,
+        Key: {
+          email: { S: email },
+        },
+      }).promise();
+
+      const userItem = user?.Item;
+
+      const param = {
+        TableName: TABLE_NAME,
+        Key: {
+          email: { S: email },
+        },
+        UpdateExpression: "set twitter = :twitter, facebook = :facebook, linkedin = :linkedin, github = :github",
+        ExpressionAttributeValues: {
+          ":twitter": {
+            S: twitter,
+          },
+          ":facebook": {
+            S: facebook,
+          },
+          ":linkedin": {
+            S: linkedin,
+          },
+          ":github": {
+            S: github,
+          },
+        },
+        ReturnValues: "ALL_NEW",
+      };
+
+      DynamoDB.updateItem(param, async (err) => {
+        if (err) {
+          console.log(err);
+          res.send({ err });
+        } else {
+          res.send({ result: "success" });
+        }
       });
     } catch (err) {
       console.error(err);
