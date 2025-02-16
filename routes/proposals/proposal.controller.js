@@ -150,6 +150,7 @@ router.get("/proposal", async (req, res) => {
         usagePermission: proposal.usagePermission?.S,
         relatedWorks: proposal.relatedWorks?.S,
         note: proposal.note?.S,
+        createdAt: proposal.createdAt?.S,
         twitter: (user ? user.twitter?.S : ""),
         facebook: (user ? user.facebook?.S : ""),
         linkedin: (user ? user.linkedin?.S : ""),
