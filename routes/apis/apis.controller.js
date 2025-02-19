@@ -4,7 +4,7 @@ const ReadLicenseContract = require("../../transaction/license/ReadLicenseContra
 const ReadERC721IconTokenContract = require("../../transaction/ERC721IconTokenContract/ReadERC721IconTokenContract");
 const { DynamoDB } = require("../../aws");
 const config = require("../../config");
-const { LICENSE_TABLE_NAME, IPTOKEN_TABLE_NAME } = config;
+const { LICENSE_TABLE_NAME, IPTOKEN_TABLE_NAME, USER_TABLE_NAME } = config;
 
 const router = Router();
 
@@ -281,6 +281,44 @@ router.get("/apis/ip-token/image-hash/:imageHash", async (req, res) => {
     console.error(error);
     return res.status(500).json({ message: 'Internal server error' });
   }
+});
+
+router.post("/apis/user/updatesubscription/:email", async (req, res) => {
+  const email = req.params.email;
+  const accStatus = req.body?.accStatus;
+  const expiredDate = req.body?.expiredDate;
+  try {
+    const param = {
+      TableName: USER_TABLE_NAME,
+      Key: {
+        email: { S: email },
+      },
+      UpdateExpression:
+        "set acc_status = :accStatus, expired_date = :expiredDate",
+      ExpressionAttributeValues: {
+        ":accStatus": {
+          S: accStatus,
+        },
+        ":expiredDate": {
+          S: expiredDate,
+        },
+      },
+      ReturnValues: "ALL_NEW",
+    };
+
+    DynamoDB.updateItem(param, async (err) => {
+      if (err) {
+        console.log(err);
+        return res.status(500).send({ err });
+      } else {
+        res.status(200).send({ message: "success" });
+      }
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).send({ err });
+  }
+  
 });
 
 

@@ -13,8 +13,9 @@ const app = express();
 app.disable("etag");
 app.disable("x-powered-by");
 
-app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.json());
+app.use(bodyParser.urlencoded({ extended: false }));
+
 app.use(cors());
 
 app.get("/", async (req, res) => {

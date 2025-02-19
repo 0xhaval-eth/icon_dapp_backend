@@ -37,6 +37,8 @@ router.get(
         facebook: userItem?.facebook?.S,
         linkedin: userItem?.linkedin?.S,
         tiktok: userItem?.tiktok?.S,
+        acc_status: userItem?.acc_status?.S,
+        expired_date: userItem?.expired_date?.S,
       });
     } catch (err) {
       console.error(err);
